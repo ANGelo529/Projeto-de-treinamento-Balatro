@@ -9,7 +9,9 @@ import util.TesteSaida;
 import model.blinds.Ante;
 import model.cartas.DeckCarta;
 import model.contextos.ContextoMao;
+import model.coringas.DeckCoringa;
 import model.usuario.Usuario;
+import service.ValidadorCoringa;
 import service.ValidadorPoker;
 
 public class GameState {
@@ -21,6 +23,7 @@ public class GameState {
     private static int qtdMaoDescarte = 3; // Quantidade de descartes restantes na rodada
     private static long pontosAtuais = 0;
     private static String seed;
+    private static int dinheiro = 0;
     private static int anteAtual = 1;
     private static int posBlindAtual;
     private static int limiteCoringas = 5;
@@ -67,17 +70,19 @@ public class GameState {
             // Ou seja se for fazer com front todo print vira um request pro front
 
             TesteSaida.printBlindAtual();
-            // DeckCoringa.verificarCoringaPassivo();
+            // TODO DeckCoringa.verificarCoringaPassivo();
             ctx.setCartasJogadas(DeckCarta.jogarCartas(TesteSaida.pegarPosicoes()));
             TesteSaida.printMaoJogador(ctx.getCartasJogadas());
-            //if(TesteSaida.printDescarteJogada())
+            // TODO if(TesteSaida.printDescarteJogada())
             ctx.setPontos(ValidadorPoker.calcularJogada(ctx));
+            verificarCoringasCartas(ctx);
             System.out.println("Fichas: " + ctx.getFichas());
             System.out.println("Multi: " + ctx.getMulti());
             // DeckCoringa.verificarCoringaPorCarta()
             if (verificarPontos(ctx)) {
                 break;
             }
+
             DeckCarta.adicionarCartas(DeckCarta.getMaoJogador());
             qtdMao--;
         }
@@ -85,7 +90,8 @@ public class GameState {
         // TesteSaida.printGanhouBlind();
         Ante.avancarAnte();
         resetarValores();
-        // ShopState.iniciarLoja();
+        receberDinheiro();
+        ShopState.controleLoja();
     }
 
     private static boolean verificarPontos(ContextoMao ctx) {
@@ -99,6 +105,14 @@ public class GameState {
         return false;
     }
 
+    private static void receberDinheiro() {
+        dinheiro += Ante.getBlindsAtuais()[posBlindAtual].getDinheiroAoGanhar();
+    }
+
+    private static void verificarCoringasCartas(ContextoMao ctx) {
+        ValidadorCoringa.verificarCoringasPorCarta(ctx, ctx.getCartasJogadas(), DeckCoringa.getMaoCoringa());
+        ValidadorCoringa.verificarCoringasFinalRound(ctx, DeckCoringa.getMaoCoringa());
+    }
 
     public static void resetarValores() {
         DeckCarta.getBaralhoJogo().clear();
@@ -192,6 +206,14 @@ public class GameState {
 
     public static void setSeed(String seed) {
         GameState.seed = seed;
+    }
+
+    public static int getDinheiro() {
+        return dinheiro;
+    }
+
+    public static void setDinheiro(int dinheiro) {
+        GameState.dinheiro = dinheiro;
     }
 
     public static Random getRandom() {

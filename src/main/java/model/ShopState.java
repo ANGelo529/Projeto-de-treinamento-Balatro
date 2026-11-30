@@ -4,14 +4,18 @@ import java.util.Random;
 
 import factory.CoringaFactory;
 import model.coringas.Coringa;
+import util.TesteSaida;
 
 public class ShopState {
 
-    public static void iniciarLoja() {
+    public static void controleLoja() {
+        
         Coringa[] coringaSorteados = criarCoringaSorteados();
-        // criarPacotesConsumiveis
-        // printCoringasSorteados
-        // printConsumiveisSorteados
+        // Consumivel[] consumiveis = criarConsumiveisSorteados;
+        TesteSaida.printItensLoja(coringaSorteados);
+        // TesteSaida.printConsumiveisSorteados;
+        // TODO: RECEBER DADOS DO FRONT E VER
+        TesteSaida.printReceberCoringa(coringaSorteados);
         GameState.controleJogo();
     }
 

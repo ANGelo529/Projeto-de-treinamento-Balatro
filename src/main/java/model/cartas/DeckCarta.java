@@ -100,7 +100,10 @@ public class DeckCarta {
         try {
             Random random = GameState.getRandom();
             Naipe naipeSorteado = listaNaipes[random.nextInt(listaNaipes.length)];
-            ArrayList<Carta> cartasNaipeSorteado = baralhoJogo.get(naipeSorteado);
+            ArrayList<Carta> cartasNaipeSorteado = new ArrayList<>();
+            for (Carta carta : baralhoJogo.get(naipeSorteado)) {
+                cartasNaipeSorteado.add(carta);
+            }
 
             while (cartasNaipeSorteado.isEmpty()) {
                 naipeSorteado = listaNaipes[random.nextInt(listaNaipes.length)];

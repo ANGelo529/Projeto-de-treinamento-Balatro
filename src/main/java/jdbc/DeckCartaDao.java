@@ -138,7 +138,7 @@ public class DeckCartaDao {
 
             conexao.setAutoCommit(false);
             try {
-                for (Carta carta : DeckCarta.getMaoJogador()) {
+                for (Carta carta : DeckCarta.getCartasDescartadas()) {
                     stmt.setInt(1, GameState.getIdGameState());
                     stmt.setString(2, carta.getOrdemDeValor().getNomeSimplificado());
                     stmt.setString(3, carta.getNaipe().getNomeExibicao());

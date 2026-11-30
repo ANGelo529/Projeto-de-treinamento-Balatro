@@ -9,6 +9,8 @@ import jdbc.UsuarioDAO;
 import model.GameState;
 import model.blinds.*;
 import model.cartas.*;
+import model.coringas.Coringa;
+import model.coringas.DeckCoringa;
 import model.usuario.Usuario;
 import service.*;
 
@@ -114,6 +116,41 @@ public class TesteSaida {
 
     public static void testeTeste() {
         GameState.iniciarSeed("1456");
+    }
+
+    private static void printCoringasSorteados(Coringa[] corgs) {
+        int cont = 0;
+        System.out.println("CORINGAS DA LOJA");
+        for (Coringa corg : corgs) {
+            System.out.println(cont + " NOME: " + corg.getNome() + " PREÇO: " + corg.getPreco());
+            cont++;
+        }
+    }
+
+    // private static void printConsumiveisSorteados(Consumivel[] consumiveis) {
+    // System.out.println("CONSUMIVEIS DA LOJA");
+    // for (Consumiveis consumivel : consumiveis) {
+    // System.out.println("NOME: " + consumivel.getNome() + " PREÇO: " +
+    // consumivel.getPreco());
+    // }
+    // }
+
+    public static void printReceberCoringa(Coringa[] corgs) {
+        System.out.println("ESCOLHA QUAL CORINGA");
+        String[] str = LER.nextLine().split(" ");
+        int[] idCoringas = new int[corgs.length];
+        
+        for (int i = 0; i < idCoringas.length; i++) {
+            idCoringas[i] = Integer.parseInt(str[i].trim());
+        }
+
+        for (int i = 0; i < idCoringas.length; i++) {
+            DeckCoringa.addCoringa(idCoringas[i]);
+        }
+    }
+
+    public static void printItensLoja(Coringa[] corgs) {
+        printCoringasSorteados(corgs);
     }
 
     public static Usuario getUsuarioDev() {
