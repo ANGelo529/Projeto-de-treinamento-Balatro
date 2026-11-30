@@ -1,14 +1,253 @@
-#telaInicial{
-    display: block;
-    min-height: 100vh;         
-    background-color: #1a752e;
+/* Importando uma fonte pixelada retrô parecida com a do jogo */
+@import url('https://googleapis.com');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
-#instrucoes{
-    display: none;
+
+#telaInicial {
+    /* Centraliza o título e os botões no meio da tela */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+
+    min-height: 100vh;
+    padding: 20px;
+    font-family: 'Press Start 2P', monospace;
+
+    /* Fundo verde feltro com efeito de iluminação central */
+    background: radial-gradient(circle at center, #25963e 0%, #165e25 65%, #0c3815 100%);
+    box-shadow: inset 0 0 120px rgba(0, 0, 0, 0.75);
+    overflow: hidden;
 }
-#creditos{
-    display: none;
+
+/* Título principal estilo Balatro */
+#telaInicial h1 {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 6px;
+    margin-bottom: 35px;
+    text-align: center;
+
+    /* Sombra dupla (vermelha e azul/preta) para dar profundidade 3D */
+    text-shadow: 
+        0 6px 0 #b8292f,
+        0 12px 0 #1b2631,
+        0 18px 25px rgba(0, 0, 0, 0.6);
+    
+    animation: flutuar 3s ease-in-out infinite;
 }
+
+/* Estilo base dos botões */
+#telaInicial button {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 1rem;
+    text-transform: uppercase;
+    color: #ffffff;
+    
+    width: 280px;
+    padding: 18px 24px;
+    border: 3px solid #ffffff;
+    border-radius: 10px;
+    cursor: pointer;
+    
+    transition: transform 0.1s ease, filter 0.15s ease, box-shadow 0.1s ease;
+    text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.6);
+}
+
+/* Efeito ao passar o mouse */
+#telaInicial button:hover {
+    transform: translateY(-3px) scale(1.03);
+    filter: brightness(1.12);
+}
+
+/* Efeito de clique (afunda o botão) */
+#telaInicial button:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 #111111 !important;
+}
+
+/* Cores individuais inspiradas nos botões do menu do jogo */
+#botaoJogar {
+    background-color: #0092ff; /* Azul destaque */
+    box-shadow: 0 6px 0 #005699, 0 10px 15px rgba(0, 0, 0, 0.4);
+}
+
+#botaoinstrucoes {
+    background-color: #ff9800; /* Laranja */
+    box-shadow: 0 6px 0 #b36b00, 0 10px 15px rgba(0, 0, 0, 0.4);
+}
+
+#botaocreditos {
+    background-color: #ff4c4c; /* Vermelho */
+    box-shadow: 0 6px 0 #a82323, 0 10px 15px rgba(0, 0, 0, 0.4);
+}
+
+/* Animação suave no título */
+@keyframes flutuar {
+    0%, 100% {
+        transform: translateY(0) rotate(-1deg);
+    }
+    50% {
+        transform: translateY(-8px) rotate(1deg);
+    }
+}
+
+/* Importando uma fonte pixelada retrô parecida com a do jogo */
+@import url('https://googleapis.com');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Estilo base compartilhado entre as três telas */
+#telaInicial,
+#creditos,
+#instrucoes {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+
+    min-height: 100vh;
+    padding: 30px 20px;
+    font-family: 'Press Start 2P', monospace;
+    text-align: center;
+
+    /* Fundo verde feltro com efeito de iluminação central */
+    background: radial-gradient(circle at center, #25963e 0%, #165e25 65%, #0c3815 100%);
+    box-shadow: inset 0 0 120px rgba(0, 0, 0, 0.75);
+    overflow: hidden;
+}
+
+/* Controle de exibição das telas */
+#telaInicial {
+    display: flex;
+}
+
+#creditos,
+#instrucoes {
+    display: none; /* Quando mudar via JS, use: element.style.display = "flex" */
+}
+
+/* Título principal estilo Balatro */
+#telaInicial h1,
+#creditos h1,
+#instrucoes h1 {
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    line-height: 1.5;
+}
+
+#telaInicial h1 {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    letter-spacing: 6px;
+    margin-bottom: 35px;
+    text-shadow: 
+        0 6px 0 #b8292f,
+        0 12px 0 #1b2631,
+        0 18px 25px rgba(0, 0, 0, 0.6);
+    animation: flutuar 3s ease-in-out infinite;
+}
+
+/* Títulos das telas secundárias */
+#creditos h1,
+#instrucoes h1 {
+    font-size: clamp(1.3rem, 3.5vw, 2.2rem);
+    margin-bottom: 15px;
+    text-shadow: 
+        0 4px 0 #b8292f,
+        0 8px 0 #1b2631;
+}
+
+/* Estilo dos nomes nos créditos (com visual de placa/carta escura) */
+#creditos h3 {
+    font-size: clamp(0.85rem, 2vw, 1.1rem);
+    color: #ffd700; /* Dourado destaque */
+    background-color: rgba(15, 23, 30, 0.85);
+    border: 2px solid #ffffff;
+    border-radius: 8px;
+    padding: 16px 24px;
+    width: 100%;
+    max-width: 480px;
+    line-height: 1.6;
+    text-shadow: 2px 2px 0px #000000;
+    box-shadow: 0 5px 0 rgba(0, 0, 0, 0.5);
+}
+
+/* Estilo base para TODOS os botões */
+#telaInicial button,
+#creditos button,
+#instrucoes button {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 1rem;
+    text-transform: uppercase;
+    color: #ffffff;
+    
+    width: 280px;
+    padding: 18px 24px;
+    border: 3px solid #ffffff;
+    border-radius: 10px;
+    cursor: pointer;
+    
+    transition: transform 0.1s ease, filter 0.15s ease, box-shadow 0.1s ease;
+    text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.6);
+}
+
+#telaInicial button:hover,
+#creditos button:hover,
+#instrucoes button:hover {
+    transform: translateY(-3px) scale(1.03);
+    filter: brightness(1.12);
+}
+
+#telaInicial button:active,
+#creditos button:active,
+#instrucoes button:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 #111111 !important;
+}
+
+/* Cores dos botões */
+#botaoJogar {
+    background-color: #0092ff;
+    box-shadow: 0 6px 0 #005699, 0 10px 15px rgba(0, 0, 0, 0.4);
+}
+
+#botaoinstrucoes {
+    background-color: #ff9800;
+    box-shadow: 0 6px 0 #b36b00, 0 10px 15px rgba(0, 0, 0, 0.4);
+}
+
+#botaocreditos,
+#botaoVoltarC,
+#botaoVoltarI {
+    background-color: #ff4c4c; /* Vermelho clássico para Créditos e Voltar */
+    box-shadow: 0 6px 0 #a82323, 0 10px 15px rgba(0, 0, 0, 0.4);
+}
+
+#botaoVoltarC,
+#botaoVoltarI {
+    margin-top: 20px;
+}
+
+@keyframes flutuar {
+    0%, 100% {
+        transform: translateY(0) rotate(-1deg);
+    }
+    50% {
+        transform: translateY(-8px) rotate(1deg);
+    }
+}
+
 
 #jogando {
     display: none;
