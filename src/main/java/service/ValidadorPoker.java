@@ -78,7 +78,7 @@ public class ValidadorPoker {
                 validarCartaAlta(qtdOrdemDeValor, ctx, false)
         };
 
-        adicionarFichas(jogadasVerificadas,qtdOrdemDeValor,qtdNaipe,ctx);
+        adicionarFichas(jogadasVerificadas, qtdOrdemDeValor, qtdNaipe, ctx);
         // Retorna a primeira combinação válida encontrada na hierarquia
         for (int i = 0; i < jogadasVerificadas.length; i++) {
             if (jogadasVerificadas[i]) {
@@ -124,7 +124,7 @@ public class ValidadorPoker {
                         validarPar(qtdOrdemDeValor, ctx, true);
                         break;
                     case 8:
-                        validarCartaAlta(qtdOrdemDeValor, ctx, false);
+                        validarCartaAlta(qtdOrdemDeValor, ctx, true);
                         break;
                     default:
                         break;

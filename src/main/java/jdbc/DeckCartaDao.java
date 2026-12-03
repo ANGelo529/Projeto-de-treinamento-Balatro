@@ -26,9 +26,12 @@ public class DeckCartaDao {
                 PreparedStatement stmt = conexao.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);) {
             conexao.setAutoCommit(false);
             try {
-                ArrayList<Carta> cartasInseridas = new ArrayList<>();
+
                 for (Naipe naipe : Naipe.values()) {
-                    ArrayList<Carta> cartas = DeckCarta.getBaralho().get(naipe);
+
+                    stmt.clearBatch();
+                    ArrayList<Carta> cartasInseridas = new ArrayList<>();
+                    ArrayList<Carta> cartas = DeckCarta.getBaralhoJogo().get(naipe);
                     if (cartas == null)
                         continue;
                     for (Carta carta : cartas) {
@@ -43,19 +46,32 @@ public class DeckCartaDao {
                         stmt.addBatch();
                         cartasInseridas.add(carta);
                     }
-                }
 
-                stmt.executeBatch();
-                conexao.commit();
+                    stmt.executeBatch();
 
-                try (ResultSet rs = stmt.getGeneratedKeys();) {
-                    int i = 0;
-                    while (rs.next() && i < cartasInseridas.size()) {
-                        int idGerado = rs.getInt(1);
-                        cartasInseridas.get(i).setIdCarta(idGerado);
-                        i++;
+                    try (ResultSet rs = stmt.getGeneratedKeys();) {
+                        int i = 0;
+                        while (rs.next() && i < cartasInseridas.size()) {
+                            int idGerado = rs.getInt(1);
+                            cartasInseridas.get(i).setIdCarta(idGerado);
+                            System.out.println("ID gerado para a carta "
+                                    + cartasInseridas.get(i).getOrdemDeValor().getNomeSimplificado() +
+                                    " de naipe " + cartasInseridas.get(i).getNaipe().getNomeExibicao() + ": "
+                                    + idGerado);
+                            i++;
+                        }
+
+                        if (i != cartasInseridas.size()) {
+                            throw new SQLException("Quantidade de IDs gerados (" + i +
+                                    ") diferente da quantidade de cartas inseridas (" + cartasInseridas.size() +
+                                    ") para o naipe " + naipe);
+                        }
                     }
+
+                    DeckCarta.getBaralhoJogo().put(naipe, new ArrayList<>(cartasInseridas));
                 }
+
+                conexao.commit();
             } catch (Exception e) {
                 try {
                     conexao.rollback();
@@ -97,7 +113,7 @@ public class DeckCartaDao {
                     stmt.setString(5, carta.getSelo());
                     stmt.setString(6, carta.getEdicao());
                     stmt.setString(7, carta.getTipoDeCarta());
-                    stmt.setString(8, "MAOJOGADOR");
+                    stmt.setString(8, carta.getPosicaoCarta());
                     stmt.setInt(9, carta.getIdCarta());
                     stmt.addBatch();
                 }
@@ -115,8 +131,6 @@ public class DeckCartaDao {
                     e.addSuppressed(rollbackEx);
                 }
                 throw e;
-            } finally {
-                conexao.setAutoCommit(true);
             }
 
         } catch (SQLException e) {
@@ -176,6 +190,56 @@ public class DeckCartaDao {
     }
 
     /*
+     * Método que atualiza todas as cartas que estão na pilha de descartes no BD
+     * Ele pega em base a mão descartada pelo jogador para alterá-las nos BD
+     * Altera a posicaoCarta para "DESCARTADAS"
+     */
+    public static void updateCartasJogadas() {
+        String sql = "UPDATE carta_instancia SET id_game_state = ?,ordem_de_valor = ?, naipe = ?,melhoria = ?, selo = ?,edicao = ?, tipo_de_carta = ?, posicao_carta = ? WHERE id_carta_instancia = ?";
+
+        try (Connection conexao = Conexao.conectarBD();
+                PreparedStatement stmt = conexao.prepareStatement(sql);) {
+
+            conexao.setAutoCommit(false);
+            try {
+                for (Carta carta : DeckCarta.getCartasDescartadas()) {
+                    stmt.setInt(1, GameState.getIdGameState());
+                    stmt.setString(2, carta.getOrdemDeValor().getNomeSimplificado());
+                    stmt.setString(3, carta.getNaipe().getNomeExibicao());
+                    stmt.setString(4, carta.getMelhoria());
+                    stmt.setString(5, carta.getSelo());
+                    stmt.setString(6, carta.getEdicao());
+                    stmt.setString(7, carta.getTipoDeCarta());
+                    stmt.setString(8, "JOGADAS");
+                    stmt.setInt(9, carta.getIdCarta());
+                    stmt.addBatch();
+                }
+
+                stmt.executeBatch();
+                conexao.commit();
+
+                // System.out.println("Dados atualizados do baralho (agora na mão descartes) com
+                // sucesso");
+
+            } catch (Exception e) {
+                try {
+                    conexao.rollback();
+                } catch (SQLException rollbackEx) {
+                    e.addSuppressed(rollbackEx);
+                }
+                throw e;
+            } finally {
+                conexao.setAutoCommit(true);
+            }
+
+        } catch (SQLException e) {
+            throw new RuntimeException(
+                    "Erro ao atualizar cartas do baralho (para ir para a mão descartes)  " + e.getMessage(), e);
+
+        }
+    }
+
+    /*
      * Método que DELETA todas as cartas de um determinado jogador no BD
      * Pega como identificador para o DELETE o id do game state no BD
      */
@@ -205,6 +269,16 @@ public class DeckCartaDao {
      * carta esava anteriormente no código
      */
     public static void receberBaralho() {
+        if (DeckCarta.getBaralhoJogo() == null) {
+            return;
+        }
+
+        // Garante que todos os naipes tenham uma lista inicializada antes de popular
+        for (Naipe naipe : Naipe.values()) {
+            DeckCarta.getBaralhoJogo().putIfAbsent(naipe, new ArrayList<>());
+            DeckCarta.getBaralhoJogo().get(naipe).clear();
+        }
+
         String sql = "SELECT * FROM carta_instancia WHERE id_game_state = ?;";
 
         try (Connection conexao = Conexao.conectarBD();
@@ -213,15 +287,7 @@ public class DeckCartaDao {
 
             try (ResultSet rs = stmt.executeQuery();) {
                 while (rs.next()) {
-                    Carta carta = new Carta();
-                    carta.setIdCarta(rs.getInt(1));
-                    carta.setOrdemDeValor(strParaOrdemValor(rs.getString(3)));
-                    carta.setNaipe(strParaNaipe(rs.getString(4)));
-                    carta.setMelhoria(rs.getString(5));
-                    carta.setSelo(rs.getString(6));
-                    carta.setEdicao(rs.getString(7));
-                    carta.setTipoDeCarta(rs.getString(8));
-                    carta.setPosicaoCarta(rs.getString(9));
+                    Carta carta = criarCarta(rs);
 
                     if (carta.getPosicaoCarta().equals("BARALHO")) {
                         DeckCarta.getBaralho().get(carta.getNaipe()).add(carta);
@@ -238,6 +304,19 @@ public class DeckCartaDao {
         } catch (Exception e) {
             throw new RuntimeException("Erro ao recuperar dados das cartas " + e.getMessage(), e);
         }
+    }
+
+    private static Carta criarCarta(ResultSet rs) throws SQLException {
+        Carta carta = new Carta();
+        carta.setIdCarta(rs.getInt(1));
+        carta.setOrdemDeValor(strParaOrdemValor(rs.getString(3)));
+        carta.setNaipe(strParaNaipe(rs.getString("naipe")));
+        carta.setMelhoria(rs.getString(5));
+        carta.setSelo(rs.getString(6));
+        carta.setEdicao(rs.getString(7));
+        carta.setTipoDeCarta(rs.getString(8));
+        carta.setPosicaoCarta(rs.getString(9));
+        return carta;
     }
 
     /*

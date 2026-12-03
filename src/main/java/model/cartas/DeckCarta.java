@@ -63,7 +63,9 @@ public class DeckCarta {
         System.out.println(GameState.getTamanhoMao() + " " + maoJogador.size());
         int qtdParaAdicionar = Math.abs(maoJogador.size() - GameState.getTamanhoMao());
         for (int i = 0; i < qtdParaAdicionar; i++) {
-            maoJogador.add(DeckCarta.gerarCartaAleatoria());
+            Carta cartaAdicionada = gerarCartaAleatoria();
+            cartaAdicionada.setPosicaoCarta("MAOJOGADOR");
+            maoJogador.add(cartaAdicionada);
         }
         DeckCarta.verificarOrdenacao(GameState.getTipoDeOrganizacao(), DeckCarta.maoJogador);
     }
@@ -98,14 +100,29 @@ public class DeckCarta {
      */
     private static Carta gerarCartaAleatoria() {
         try {
-            Random random = GameState.getRandom();
-            Naipe naipeSorteado = listaNaipes[random.nextInt(listaNaipes.length)];
-            ArrayList<Carta> cartasNaipeSorteado = new ArrayList<>();
-            for (Carta carta : baralhoJogo.get(naipeSorteado)) {
-                cartasNaipeSorteado.add(carta);
+            if (baralhoJogo == null || baralhoJogo.isEmpty()) {
+                return null;
             }
 
-            while (cartasNaipeSorteado.isEmpty()) {
+            boolean temCartaDisponivel = false;
+            for (Naipe naipe : listaNaipes) {
+                ArrayList<Carta> lista = DeckCarta.baralhoJogo.get(naipe);
+                if (lista != null && !lista.isEmpty()) {
+                    temCartaDisponivel = true;
+                    break;
+                }
+            }
+
+            if (!temCartaDisponivel) {
+                System.out.println("Não há mais cartas disponíveis no baralho do jogo.");
+                return null;
+            }
+
+            Random random = GameState.getRandom();
+            Naipe naipeSorteado = listaNaipes[random.nextInt(listaNaipes.length)];
+
+            ArrayList<Carta> cartasNaipeSorteado = DeckCarta.baralhoJogo.get(naipeSorteado);
+            while (DeckCarta.baralhoJogo.get(naipeSorteado).isEmpty()) {
                 naipeSorteado = listaNaipes[random.nextInt(listaNaipes.length)];
                 cartasNaipeSorteado = baralhoJogo.get(naipeSorteado);
             }
@@ -118,6 +135,13 @@ public class DeckCarta {
             System.out.println("Provavel erro baralho inexistente");
         }
         return new Carta(null, null);
+    }
+
+    private static void printBaralhoJogo() {
+        System.out.println("Baralho do jogo:");
+        for (Naipe naipe : Naipe.values()) {
+            System.out.println(naipe + ": " + DeckCarta.getBaralho().get(naipe));
+        }
     }
 
     /**

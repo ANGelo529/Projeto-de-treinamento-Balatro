@@ -243,5 +243,62 @@ document.getElementById("btnDescartar").onclick = function() {
     const selecionadas = document.querySelectorAll("#MaoCartas .selecionada");
     selecionadas.forEach(carta => carta.remove());
 };
-const coringaBasico = new Coringa("Joker", "+4 Mult", "img/joker.png");
-redenrizarCoringa(coringaBasico);
+
+const ancientJoker = new Coringa("Ancient Joker", "Cada carta jogada com naipe sorteado dá X1.5 Mult (muda no fim da rodada)", "img/Ancient_Joker.webp");
+const blackboard = new Coringa("Blackboard", "X3 Mult se todas as cartas na mão forem de Espadas ou Paus", "img/Blackboard.webp");
+const blueprint = new Coringa("Blueprint", "Copia a habilidade do Coringa à direita", "img/Blueprint.webp");
+const bootstraps = new Coringa("Bootstraps", "+2 Mult para cada $5 que você tem", "img/Bootstraps.webp");
+const brainstorm = new Coringa("Brainstorm", "Copia a habilidade do Coringa mais à esquerda", "img/Brainstorm.webp");
+const bull = new Coringa("Bull", "+2 Fichas para cada $1 que você tem", "img/Bull.webp");
+const burglar = new Coringa("Burglar", "Quando o Blind é selecionado, ganha +3 Mãos e perde todos os descartes", "img/Burglar.webp");
+const canio = new Coringa("Canio", "Ganha X1 Mult quando uma carta de realeza é destruída", "img/Canio.webp");
+const cardSharp = new Coringa("Card Sharp", "X3 Mult se a mão de pôquer jogada já tiver sido jogada nesta rodada", "img/Card_Sharp.webp");
+const ceremonialDagger = new Coringa("Ceremonial Dagger", "Quando o Blind é selecionado, destrói o Coringa à direita e adiciona o dobro do valor de venda ao Mult", "img/Ceremonial_Dagger.webp");
+const chicot = new Coringa("Chicot", "Desativa o efeito de todos os Blinds de Chefe", "img/Chicot.webp");
+const cleverJoker = new Coringa("Clever Joker", "+80 Fichas se a mão jogada contiver Dois Pares", "img/Clever_Joker.webp");
+const craftyJoker = new Coringa("Crafty Joker", "+80 Fichas se a mão jogada contiver um Flush", "img/Crafty_Joker.webp");
+const crazyJoker = new Coringa("Crazy Joker", "+12 Mult se a mão jogada contiver uma Sequência", "img/Crazy_Joker.webp");
+const deviousJoker = new Coringa("Devious Joker", "+100 Fichas se a mão jogada contiver uma Sequência", "img/Devious_Joker.webp");
+const drollJoker = new Coringa("Droll Joker", "+10 Mult se a mão jogada contiver um Flush", "img/Droll_Joker.webp");
+const fibonacci = new Coringa("Fibonacci", "Cada Ás, 2, 3, 5 ou 8 jogado dá +8 Mult quando pontuado", "img/Fibonacci.webp");
+const fourFingers = new Coringa("Four Fingers", "Todos os Flushes e Sequências podem ser feitos com 4 cartas", "img/Four_Fingers.webp");
+const gluttonousJoker = new Coringa("Gluttonous Joker", "Cartas jogadas com naipe de Paus dão +3 Mult quando pontuadas", "img/Gluttonous_Joker.webp");
+const greedyJoker = new Coringa("Greedy Joker", "Cartas jogadas com naipe de Ouros dão +3 Mult quando pontuadas", "img/Greedy_Joker.webp");
+const hack = new Coringa("Hack", "Reativa cada 2, 3, 4 ou 5 jogado", "img/Hack.webp");
+const hiker = new Coringa("Hiker", "Cada carta jogada ganha +5 Fichas permanentemente quando pontuada", "img/Hiker.webp");
+const joker = new Coringa("Joker", "+4 Mult", "img/Joker.webp");
+const jollyJoker = new Coringa("Jolly Joker", "+8 Mult se a mão jogada contiver um Par", "img/Jolly_Joker.webp");
+const loyaltyCard = new Coringa("Loyalty Card", "X4 Mult a cada 6 mãos jogadas", "img/Loyalty_Card.webp");
+const lustyJoker = new Coringa("Lusty Joker", "Cartas jogadas com naipe de Copas dão +3 Mult quando pontuadas", "img/Lusty_Joker.webp");
+const madJoker = new Coringa("Mad Joker", "+10 Mult se a mão jogada contiver Dois Pares", "img/Mad_Joker.webp");
+const madness = new Coringa("Madness", "Quando Small ou Big Blind é selecionado, ganha X0.5 Mult e destrói um Coringa aleatório", "img/Madness.webp");
+const pareidolia = new Coringa("Pareidolia", "Todas as cartas são consideradas cartas de realeza", "img/Pareidolia.webp");
+const perkeo = new Coringa("Perkeo", "Cria uma cópia Negativa de 1 carta consumível aleatória em sua posse no final da loja", "img/Perkeo.webp");
+const rocket = new Coringa("Rocket", "Ganha $1 no fim da rodada. O pagamento aumenta em $2 quando o Boss Blind é derrotado", "img/Rocket.webp");
+const slyJoker = new Coringa("Sly Joker", "+50 Fichas se a mão jogada contiver um Par", "img/Sly_Joker.webp");
+const spaceJoker = new Coringa("Space Joker", "Chance de 1 em 4 de aprimorar o nível da mão de pôquer jogada", "img/Space_Joker.webp");
+const stuntman = new Coringa("Stuntman", "+250 Fichas, -2 de tamanho de mão", "img/Stuntman.webp");
+const theDuo = new Coringa("The Duo", "X2 Mult se a mão jogada contiver um Par", "img/The_Duo.webp");
+const theFamily = new Coringa("The Family", "X4 Mult se a mão jogada contiver uma Quadra", "img/The_Family.webp");
+const theTrio = new Coringa("The Trio", "X3 Mult se a mão jogada contiver uma Trinca", "img/The_Trio.webp");
+const toTheMoon = new Coringa("To the Moon", "Ganha $1 extra de juros para cada $5 que você tiver no fim da rodada", "img/To_the_Moon.webp");
+const tradingCard = new Coringa("Trading Card", "Se o primeiro descarte da rodada tiver apenas 1 carta, destrói ela e ganha $3", "img/Trading_Card.webp");
+const triboulet = new Coringa("Triboulet", "Reis e Rainhas jogados dão X2 Mult cada quando pontuados", "img/Triboulet.webp");
+const vagabond = new Coringa("Vagabond", "Cria uma carta de Tarô se a mão for jogada com $4 ou menos", "img/Vagabond.webp");
+const wilyJoker = new Coringa("Wily Joker", "+100 Fichas se a mão jogada contiver uma Trinca", "img/Wily_Joker.webp");
+const wrathfulJoker = new Coringa("Wrathful Joker", "Cartas jogadas com naipe de Espadas dão +3 Mult quando pontuadas", "img/Wrathful_Joker.webp");
+const yorick = new Coringa("Yorick", "Este Coringa ganha X1 Mult a cada 23 cartas descartadas", "img/Yorick.webp");
+const zanyJoker = new Coringa("Zany Joker", "+12 Mult se a mão jogada contiver uma Trinca", "img/Zany_Joker.webp");
+
+const coringas = [
+    ancientJoker, blackboard, blueprint, bootstraps, brainstorm, bull, burglar, canio, cardSharp, ceremonialDagger,
+
+    chicot, cleverJoker, craftyJoker, crazyJoker, deviousJoker, drollJoker, fibonacci,
+
+    fourFingers, gluttonousJoker, greedyJoker, hack, hiker, joker, jollyJoker, loyaltyCard, lustyJoker, madJoker, madness, pareidolia, perkeo,
+
+    rocket, slyJoker, spaceJoker, stuntman, theDuo, theFamily, theTrio, toTheMoon, tradingCard, triboulet, vagabond, wilyJoker, wrathfulJoker, yorick, zanyJoker
+
+];
+
+redenrizarCoringa(ancientJoker)

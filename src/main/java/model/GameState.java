@@ -48,9 +48,9 @@ public class GameState {
         } else {
             DeckCarta.criarBaralhoJogo();
             DeckCartaDao.inserirBaralho();
+            DeckCarta.adicionarCartas(DeckCarta.getMaoJogador());
         }
 
-        DeckCarta.adicionarCartas(DeckCarta.getMaoJogador());
         Ante.setBlindsAtuais(Ante.atualizarBlind(anteAtual));
         posBlindAtual = 0;
         DeckCartaDao.updateMaoJogador();
@@ -71,20 +71,39 @@ public class GameState {
 
             TesteSaida.printBlindAtual();
             // TODO DeckCoringa.verificarCoringaPassivo();
+            TesteSaida.printMaoJogador(DeckCarta.getMaoJogador());
+            boolean jogarCarta = TesteSaida.printJogarCartas();
             ctx.setCartasJogadas(DeckCarta.jogarCartas(TesteSaida.pegarPosicoes()));
             TesteSaida.printMaoJogador(ctx.getCartasJogadas());
-            // TODO if(TesteSaida.printDescarteJogada())
-            ctx.setPontos(ValidadorPoker.calcularJogada(ctx));
-            verificarCoringasCartas(ctx);
-            System.out.println("Fichas: " + ctx.getFichas());
-            System.out.println("Multi: " + ctx.getMulti());
-            // DeckCoringa.verificarCoringaPorCarta()
-            if (verificarPontos(ctx)) {
-                break;
+            DeckCartaDao.updateCartasJogadas();
+
+            if (jogarCarta) {
+                ctx.setPontos(ValidadorPoker.calcularJogada(ctx));
+                verificarCoringasCartas(ctx);
+                System.out.println("Fichas: " + ctx.getFichas());
+                System.out.println("Multi: " + ctx.getMulti());
+                System.out.println("Pontos pontuados: " + ctx.getFichas() * ctx.getMulti());
+                pontosAtuais = ctx.getFichas() * ctx.getMulti();
+                // DeckCoringa.verificarCoringaPorCarta()
+
+                if (verificarVitoria(ctx)) {
+                    break;
+                }
+
+                qtdMao--;
+            } else {
+                System.out.println("Você descartou as cartas");
+                qtdMaoDescarte--;
             }
 
             DeckCarta.adicionarCartas(DeckCarta.getMaoJogador());
-            qtdMao--;
+            DeckCartaDao.updateMaoJogador();
+            GameStateDAO.update();
+        }
+
+        if (!verificarVitoria(ctx)) {
+            System.out.println("Você perdeu a rodada");
+            return;
         }
 
         // TesteSaida.printGanhouBlind();
@@ -94,7 +113,7 @@ public class GameState {
         ShopState.controleLoja();
     }
 
-    private static boolean verificarPontos(ContextoMao ctx) {
+    private static boolean verificarVitoria(ContextoMao ctx) {
         long fichas = ctx.getPontos().getFicha();
         long multi = ctx.getPontos().getMulti();
         long limiteBlind = Ante.getBlindsAtuais()[posBlindAtual].getValorBlind();

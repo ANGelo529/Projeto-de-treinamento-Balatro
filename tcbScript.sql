@@ -58,5 +58,7 @@ CREATE TABLE consumivel_instancia(
 
 select * from usuario;
 select * from game_state;
-select * from carta_instancia;
+SELECT * from carta_instancia;
+select * from carta_instancia WHERE posicao_carta = "JOGADAS";
+select * from carta_instancia WHERE posicao_carta = "MAOJOGADOR";
 select * from coringa_instancia;

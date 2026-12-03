@@ -1,6 +1,7 @@
 package util;
 
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
 import jdbc.DeckCartaDao;
@@ -104,14 +105,19 @@ public class TesteSaida {
     }
 
     public static Integer[] pegarPosicoes() {
-        TesteSaida.printMaoJogador(DeckCarta.getMaoJogador());
-        System.out.println("INFORME AS POSIÇÕES QUE DESEJA JOGAR");
-        Integer[] cartasJogadas = new Integer[5];
-        for (int i = 0; i < cartasJogadas.length; i++) {
-            cartasJogadas[i] = LER.nextInt();
+        System.out.println("INFORME AS POSIÇÕES QUE DESEJA JOGAR (digite -1 para encerrar):");
+
+        List<Integer> posicoes = new ArrayList<>();
+
+        while (LER.hasNextInt()) {
+            int valor = LER.nextInt();
+            if (valor == -1) {
+                break;
+            }
+            posicoes.add(valor);
         }
 
-        return cartasJogadas;
+        return posicoes.toArray(new Integer[0]);
     }
 
     public static void testeTeste() {
@@ -137,9 +143,10 @@ public class TesteSaida {
 
     public static void printReceberCoringa(Coringa[] corgs) {
         System.out.println("ESCOLHA QUAL CORINGA");
+        LER.nextLine();
         String[] str = LER.nextLine().split(" ");
         int[] idCoringas = new int[corgs.length];
-        
+
         for (int i = 0; i < idCoringas.length; i++) {
             idCoringas[i] = Integer.parseInt(str[i].trim());
         }
@@ -151,6 +158,14 @@ public class TesteSaida {
 
     public static void printItensLoja(Coringa[] corgs) {
         printCoringasSorteados(corgs);
+    }
+
+    public static boolean printJogarCartas() {
+        System.out.println("Deseja jogar ou descartar as cartas? (s/n)");
+        System.out.println("Digite 's' para jogar ou 'n' para descartar: ");
+
+        String resposta = LER.nextLine().trim().toLowerCase();
+        return resposta.equals("s");
     }
 
     public static Usuario getUsuarioDev() {
@@ -165,7 +180,7 @@ public class TesteSaida {
         if (GameStateDAO.verificarGameStateExistente(usuario)) {
             GameStateDAO.receberDados(usuario);
         } else {
-            GameState.iniciarSeed("ROBERTA");
+            GameState.iniciarSeed("THIAGOLO");
             // TODO : colocar uma maneira de receber um import do usuário
             // principalmente usando o front end
             System.out.println(GameState.getTamanhoMao());
