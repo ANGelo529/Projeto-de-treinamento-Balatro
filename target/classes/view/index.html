@@ -4,22 +4,47 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Liga este HTML ao arquivo de estilos CSS -->
     <link rel="stylesheet" href="style.css">
     <title>Balatro</title>
 </head>
 
 <body>
 
+    <!-- <div id="telaLogin">
+        <h1>TCBalatro</h1>
+        <form id="formLogin">
+            <div class="campoLogin">
+                <label for="inputUsuario">Usuário</label>
+                <input type="text" id="inputUsuario" name="usuario" placeholder="Digite seu usuário" required>
+            </div>
+
+            <div class="campoLogin">
+                <label for="inputSenha">Senha</label>
+                <input type="password" id="inputSenha" name="senha" placeholder="Digite sua senha" required>
+            </div>
+
+            <span id="mensagemLogin" class="mensagemErro"></span>
+
+            <div class="acoesLogin">
+                <button type="submit" id="botaoEntrar">Entrar</button>
+                <button type="button" id="botaoCadastrar">Cadastrar</button>
+            </div>
+        </form>
+    </div> -->
+
+    <!-- Tela inicial com título e botões principais do menu -->
     <div id="telaInicial">
         <h1>TCBalatro</h1>
         <button id=botaoJogar>Jogar</button>
         <button id=botaoinstrucoes>instruções</button>
         <button id=botaocreditos>créditos</button>
-
     </div>
+
+    <!-- Tela de créditos com os nomes dos criadores e botão para voltar -->
     <div id="creditos">
         <h1>
-            <strong>creditos:</strong> <!--Strong é pra deixa em  negrito-->
+            <strong>creditos:</strong> <!-- Strong deixa o texto em negrito -->
         </h1>
         <h3>
             Gustavo De Meneses
@@ -30,6 +55,29 @@
         <button id=botaoVoltarC>Voltar</button>
     </div>
 
+    <!-- Tela da loja entre rodadas/blinds -->
+    <div id="telaLoja">
+        <div class="topoLoja">
+            <h1>LOJA</h1>
+            <div class="dinheiroLoja">
+                <span>Dinheiro:</span>
+                <strong id="valorDinheiroLoja">$4</strong>
+            </div>
+        </div>
+
+        <p id="mensagemLoja" class="mensagemLoja"></p>
+
+        <!-- Prateleira de itens/coringas à venda -->
+        <div id="itensLoja" class="gradeLoja"></div>
+
+        <!-- Barra inferior de ações da loja -->
+        <div class="acoesLoja">
+            <button type="button" id="botaoRolarLoja">Rolar ($5)</button>
+            <button type="button" id="botaoProximaRodada">Próxima Rodada</button>
+        </div>
+    </div>
+
+    <!-- Tela de instruções do jogo (começa oculta pelo CSS) -->
     <div id="instrucoes">
         <h1>
             Aqui sera inserido as instruções
@@ -39,15 +87,21 @@
 
     <!-- <h4>Um jogo inspirado no balatro.</h4> -->
 
+    <!-- Tela principal onde a partida acontece (começa oculta pelo CSS) -->
     <div id="jogando">
         <h1>
 
         </h1>
+
+        <!-- Barra lateral esquerda com pontuação, mão atual, dinheiro, blind e status -->
         <div id="infoBlind">
+            <!-- Mostra quantos pontos o jogador já fez na rodada -->
             <div id="caixaPontuacao">
                 <span>Pontuação da rodada:</span>
                 <strong id="pontuacaoAtual">0</strong>
             </div>
+
+            <!-- Mostra o tipo de mão formada e o cálculo de Fichas x Multiplicador -->
             <div id="caixaMao">
                 <span id="nomeMao">Selecione cartas</span>
                 <div class="linhaCalculo">
@@ -56,16 +110,23 @@
                     <strong id="valorMult">0</strong>
                 </div>
             </div>
+
+            <!-- Mostra o dinheiro atual do jogador -->
             <div id="caixaDinheiro">
                 <span>Dinheiro:</span>
                 <strong id="valorDinheiro">$4</strong>
             </div>
 
-            <div id = "caixaBlind">
-                 <span>Pontuação mínima:</span>
+            <!-- Mostra a meta de pontos necessária para passar do Blind -->
+            <div id="caixaBlind">
+                <span>Pontuação mínima:</span>
                 <strong id="metaBlind">300</strong>
             </div>
+
+            <!-- Botão de opções da partida -->
             <button id="Options">opções</button>
+
+            <!-- Grade 2x2 com contadores de Mãos, Descartes, Ante e Rodada -->
             <div class="painelStatus">
                 <div class="caixaStatus">
                     <span>Hands</span>
@@ -85,23 +146,33 @@
                 </div>
             </div>
         </div>
+
+        <!-- Área superior onde aparecem os Coringas ativos -->
         <div id="coringas">
 
         </div>
+
+        <!-- Área inferior onde ficam as cartas na mão do jogador -->
         <div id="MaoCartas">
 
         </div>
+
+        <!-- Botões para jogar ou descartar as cartas selecionadas -->
         <div id="botoesAcao">
             <button id="btnJogarMao">Jogar Mão</button>
             <button id="btnDescartar">Descartar</button>
         </div>
 
+        <!-- Área central da mesa onde as cartas jogadas são exibidas -->
         <div id="mesaCentral">
 
         </div>
 
+        <!-- Botão para sair da partida e voltar ao menu inicial -->
         <button id="botaoVoltarJ">Voltar</button>
     </div>
+
+    <!-- Carrega o código JavaScript que controla a lógica e as telas -->
     <script src="main.js"></script>
 </body>
 
