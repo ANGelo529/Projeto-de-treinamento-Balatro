@@ -302,3 +302,131 @@ const coringas = [
 ];
 
 redenrizarCoringa(ancientJoker)
+
+// Guarda os dados do usuário quando o login for aceito
+let usuarioAtual = null;
+
+// Lê e valida os campos da tela de login
+function pegarDadosLogin() {
+    const inputUsuario = document.getElementById("inputUsuario");
+    const inputSenha = document.getElementById("inputSenha");
+    const mensagem = document.getElementById("mensagemLogin");
+
+    const usuario = inputUsuario.value.trim();
+    const senha = inputSenha.value.trim();
+
+    if (!usuario || !senha) {
+        mensagem.textContent = "Preencha usuário e senha.";
+        return null;
+    }
+
+    mensagem.textContent = "";
+    return { usuario, senha };
+}
+
+// Botão ENTRAR (consulta no back-end)
+const formLogin = document.getElementById("formLogin");
+if (formLogin) {
+    formLogin.onsubmit = function (event) { //quando o botão é clicado executa a função 
+        event.preventDefault(); // Impede o recarregamento da página
+
+        const dados = pegarDadosLogin();
+        if (!dados) return;
+
+       //api vem aqui
+
+        usuarioAtual = dados.usuario;
+        mostrarTela("telaInicial");
+    };
+}
+
+// Botão CADASTRAR (guarda no banco via back-end)
+const botaoCadastrar = document.getElementById("botaoCadastrar");
+if (botaoCadastrar) {
+    botaoCadastrar.onclick = function () {
+        const dados = pegarDadosLogin();
+        if (!dados) return;
+
+       //api vem aqui 
+    };
+}
+
+let infoBlindEstado = {
+    pontuacaoAtual: 0,
+    nomeMao: "Selecione cartas",
+    valorChips: 0,
+    valorMult: 0,
+    valorDinheiro: "$4",
+    metaBlind: 300,
+    valorHands: 4,
+    valorDiscards: 3,
+    valorAnte: "1/8",
+    valorRound: 1
+};
+
+function atualizarInfoBlind() {
+    document.getElementById("pontuacaoAtual").textContent = infoBlindEstado.pontuacaoAtual;
+    document.getElementById("nomeMao").textContent = infoBlindEstado.nomeMao;
+    document.getElementById("valorChips").textContent = infoBlindEstado.valorChips;
+    document.getElementById("valorMult").textContent = infoBlindEstado.valorMult;
+    document.getElementById("valorDinheiro").textContent = infoBlindEstado.valorDinheiro;
+    document.getElementById("metaBlind").textContent = infoBlindEstado.metaBlind;
+    document.getElementById("valorHands").textContent = infoBlindEstado.valorHands;
+    document.getElementById("valorDiscards").textContent = infoBlindEstado.valorDiscards;
+    document.getElementById("valorAnte").textContent = infoBlindEstado.valorAnte;
+    document.getElementById("valorRound").textContent = infoBlindEstado.valorRound;
+}
+
+// Variáveis da loja para receber/enviar dados com a API
+let itensLoja = []; // Ex.: lista de itens/coringas que vêm do back-end
+let dinheiroLoja = 0; // Saldo atualizado na loja
+let itemSelecionadoLoja = null; // Item escolhido para comprar/enviar na requisição
+let acaoLoja = null; // Ex.: "comprar", "rolar" ou "proxima_rodada"
+let respostaApiLoja = null; // Retorno da API para a loja
+
+function atualizarLoja() {
+    document.getElementById("valorDinheiroLoja").textContent = dinheiroLoja;
+    document.getElementById("itensLoja").textContent = itensLoja;
+    document.getElementById("itemSelecionadoLoja").textContent = itemSelecionadoLoja;
+    document.getElementById("acaoLoja").textContent = acaoLoja;
+    document.getElementById("respostaApiLoja").textContent = respostaApiLoja;
+}
+function abrirLoja() {
+    document.getElementById("jogando").style.display = "none";
+    document.getElementById("infoBlind").style.display = "none";
+    document.getElementById("telaLoja").style.display = "flex";
+
+    // api vem aqui
+    atualizarLoja();
+}
+
+function fecharLoja() {
+    document.getElementById("telaLoja").style.display = "none";
+    document.getElementById("jogando").style.display = "block";
+    document.getElementById("infoBlind").style.display = "flex";
+
+    // api vem aqui
+}
+
+// Já liga o botão "Próxima Rodada" da loja para fechar a loja e voltar pro jogo
+document.getElementById("botaoProximaRodada").onclick = function () {
+    fecharLoja();
+};
+
+// --- CARTAS DE TARÔ ---
+class Taro {
+    constructor(nome, descricao, imagem) {
+        this.nome = nome;
+        this.descricao = descricao;
+        this.imagem = imagem;
+    }
+}
+
+// --- CARTAS DE PLANETA ---
+class Planeta {
+    constructor(nome, descricao, imagem) {
+        this.nome = nome;
+        this.descricao = descricao;
+        this.imagem = imagem;
+    }
+}
