@@ -327,13 +327,17 @@ function pegarDadosLogin() {
 // Botão ENTRAR (consulta no back-end)
 const formLogin = document.getElementById("formLogin");
 if (formLogin) {
-    formLogin.onsubmit = function (event) { //quando o botão é clicado executa a função 
+    btnenviar.onclick = async function (event) { //quando o botão é clicado executa a função 
         event.preventDefault(); // Impede o recarregamento da página
 
         const dados = pegarDadosLogin();
         if (!dados) return;
 
-       //api vem aqui
+       const resp = await fetch("/src/main/resources/server/Servidor.java", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ nome })
+        });
 
         usuarioAtual = dados.usuario;
         mostrarTela("telaInicial");
