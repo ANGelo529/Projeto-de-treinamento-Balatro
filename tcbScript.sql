@@ -63,3 +63,4 @@ SELECT * from carta_instancia;
 select * from carta_instancia WHERE posicao_carta = "JOGADAS";
 select * from carta_instancia WHERE posicao_carta = "MAOJOGADOR";
 select * from coringa_instancia;
+select * from consumivel_instancia;

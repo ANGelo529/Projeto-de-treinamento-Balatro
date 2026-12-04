@@ -1,0 +1,71 @@
+package model.blinds;
+
+import model.GameState;
+
+/**
+ * Gerenciador dos estágios de dificuldade do jogo (Ante).
+ * Controla os multiplicadores e escalas de pontuação para o Small, Big e Boss
+ * Blind.
+ */
+public class Ante {
+    /* ------------------ VARIÁVEIS ------------------ */
+
+    /** Array com as 3 metas de pontuação ativas (0 = Small, 1 = Big, 2 = Boss) */
+    private static Blind[] blindsAtuais = new Blind[3];
+
+    /** Tabela progressiva de pontuação base por nível de Ante */
+    protected static final int[] valoresBase = { 100, 300, 800, 2000, 5000, 11000, 20000, 35000, 50000 };
+
+    /* ------------------ MÉTODOS ------------------ */
+
+    /**
+     * Atualiza e retorna o trio de Blinds para um Ante específico fornecido.
+     * 
+     * @param anteAtual Índice do estágio a ser configurado
+     */
+    public static Blind[] atualizarBlind(int anteAtual) {
+        Blind[] blind = new Blind[3];
+        blind[0] = getSmallBlind(anteAtual);
+        blind[1] = getBigBlind(anteAtual);
+        blind[2] = getBossBlind(anteAtual);
+        return blind;
+    }
+
+    public static void avancarAnte(){
+        GameState.setAnteAtual(GameState.getAnteAtual() + 1);
+        atualizarBlind(GameState.getAnteAtual());
+    }
+    
+    /* ------------------ GETTERS & SETTERS ------------------ */
+
+    /**
+     * Gera e calcula o valor da meta para o boss Blind (Multiplicador base 2.5x)
+     * inteira na classe do BossBlind
+     */
+    public static BossBlind getBossBlind(int anteAtual) {
+        return new BossBlind(anteAtual);
+    }
+
+    /**
+     * Gera e calcula o valor da meta para o Big Blind (Multiplicador base 1.5x).
+     */
+    public static Blind getBigBlind(int anteAtual) {
+        return new BigBlind(anteAtual);
+    }
+
+    /**
+     * Gera e calcula o valor da meta para o Small Blind (Multiplicador base 1.0x).
+     */
+    public static SmallBlind getSmallBlind(int anteAtual) {
+        return new SmallBlind(anteAtual);
+
+    }
+
+    public static Blind[] getBlindsAtuais() {
+        return blindsAtuais;
+    }
+
+    public static void setBlindsAtuais(Blind[] blindsAtuais) {
+        Ante.blindsAtuais = blindsAtuais;
+    }
+}
