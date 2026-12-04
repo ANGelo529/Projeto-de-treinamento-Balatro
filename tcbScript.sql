@@ -52,6 +52,7 @@ CREATE TABLE consumivel_instancia(
 	id_consumivel INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
     id_game_state INT NOT NULL,
     id_ingame INT NOT NULL,
+    tipo_consumivel VARCHAR(50) NOT NULL,
     nome VARCHAR(50) NOT NULL,
     CONSTRAINT fk_consumivel_game_state FOREIGN KEY (id_game_state) REFERENCES game_state (id_game_state) ON DELETE CASCADE
 )ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

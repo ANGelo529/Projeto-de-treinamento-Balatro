@@ -13,7 +13,7 @@ import model.enums.MaoPoker;
  */
 public class ContextoMao {
 
-    /* ------------------ VARIÁVEIS DE ESTADO ------------------ */
+    /* ------------------ ATRIBUTOS ------------------ */
 
     /** Tipo da mão de poker jogada (ex: PAR, TRINCA, FLUSH) */
     private MaoPoker tipoMao;
@@ -24,6 +24,7 @@ public class ContextoMao {
     /** Carta individual sendo avaliada no momento pelo efeito de um Coringa */
     private Carta cartaAuxiliar;
 
+    /** Coringa atualmente em uso, caso exista algum efeito ativo */
     private Coringa coringaAtual;
 
     /**
@@ -33,51 +34,39 @@ public class ContextoMao {
 
     /* ------------------ CONSTRUTORES ------------------ */
 
-    /**
-     * Construtor completo a partir de uma lista de cartas e do objeto Ponto.
-     * Inicializa os valores locais de fichas e multiplicador com base no Ponto
-     * informado.
-     * 
-     * @param cartasJogadas Lista de cartas jogadas.
-     * @param pontos        Objeto Ponto com as estatísticas base da mão.
-     */
     public ContextoMao(ArrayList<Carta> cartasJogadas, PokerMao pontos) {
         this.tipoMao = pontos.getNomeMaoJogada();
         this.cartasJogadas = cartasJogadas;
         this.pontos = pontos;
     }
 
-    /** Construtor padrão sem argumentos. */
     public ContextoMao() {
     }
 
-    /* ------------------ MÉTODOS DE NEGÓCIO ------------------ */
+    /* ------------------ MÉTODOS ------------------ */
 
-    /**
-     * Incrementa o multiplicador atual com um valor específico.
-     * 
-     * @param valor Quantidade a ser somada ao multiplicador.
-     */
+    // Incrementa o multiplicador com base em um valor específico.
     public void adicionarMult(int valor) {
         this.pontos.setMulti(valor + pontos.getMulti());
     }
 
-    /**
-     * Incrementa as fichas com um valor específico.
-     * 
-     * @param valor quantidade a ser somada as fichas
-     */
+    // Incrementa a quantidade de fichas com base em um valor específico.
     public void adicionarFicha(int valor) {
         this.pontos.setFicha(valor + pontos.getFicha());
     }
 
+    // Simplificação para pegar as fichas do objeto pontos, evitando expor
+    // diretamente o objeto PokerMao.
     public long getFichas() {
         return pontos.getFicha();
     }
 
+    // Simplificação para pegar o multiplicador do objeto pontos, evitando expor
+    // diretamente o objeto PokerMao.
     public long getMulti() {
         return pontos.getMulti();
     }
+
     /* ------------------ GETTERS & SETTERS ------------------ */
 
     public MaoPoker getTipoMao() {

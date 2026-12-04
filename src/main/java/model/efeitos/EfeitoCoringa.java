@@ -10,31 +10,20 @@ import model.coringas.DeckCoringa;
 import model.enums.*;
 import service.ValidadorPoker;
 
-/**
- * Interface funcional e fábrica de estratégias para os efeitos dos
- * Coringas[cite: 20].
+/* 
+ * Interface funcional e gerador de estratégias para os efeitos dos
+ * Coringas.
  * Contém métodos estáticos que retornam lambdas com regras de cálculo de
- * multiplicador[cite: 20].
+ * multiplicador e outros efeitos variados.
  */
 @FunctionalInterface
 public interface EfeitoCoringa {
 
-    /**
-     * Aplica a lógica do efeito do Coringa no contexto da mão[cite: 20].
-     * 
-     * @param contextoMao Contexto de pontuação atual[cite: 20].
-     * @return Contexto da mão modificado[cite: 20].
-     */
     ContextoMao aplicarEfeito(ContextoMao contextoMao);
 
-    /**
-     * Adiciona um valor de multiplicador se o naipe da carta auxiliar for igual ao
-     * naipe especificado[cite: 20].
-     * 
-     * @param naipe Naipe exigido para ativar o efeito[cite: 20].
-     * @param valor Quantidade de multiplicador a adicionar[cite: 20].
-     * @return Instância de EfeitoCoringa executável[cite: 20].
-     */
+    // Implementação do efeito de adicionar multiplicador caso a carta auxiliar
+    // corresponda ao naipe especificado.
+    // Passando o valor a adicionar ao multiplicador como parâmetro.
     static EfeitoCoringa addMultSeNaipe(Naipe naipe, int valor) {
         return ctx -> {
             if (ctx.getCartaAuxiliar().getNaipe().equals(naipe)) {
@@ -44,13 +33,9 @@ public interface EfeitoCoringa {
         };
     }
 
-    /**
-     * Adiciona o multiplicador padrão (+4) naipe da carta auxiliar
-     * corresponder ao informado[cite: 20].
-     * 
-     * @param naipe Naipe exigido[cite: 20].
-     * @return Instância de EfeitoCoringa executável[cite: 20].
-     */
+    // Implementação do efeito de adicionar multiplicador caso a carta auxiliar
+    // corresponda ao naipe especificado.
+    // Passando o valor padrão de 4 como multiplicador.
     static EfeitoCoringa addMultSeNaipe(Naipe naipe) {
         return ctx -> {
             if (ctx.getCartaAuxiliar().getNaipe().equals(naipe)) {
@@ -60,14 +45,8 @@ public interface EfeitoCoringa {
         };
     }
 
-    /**
-     * Adiciona multiplicador caso a mão jogada corresponda ao tipo
-     * especificado[cite: 20].
-     * 
-     * @param valor    Quantidade de multiplicador.
-     * @param maoPoker Nome da mão de poker exigida.
-     * @return Instância de EfeitoCoringa executável[cite: 20].
-     */
+    // Implementação do efeito de adicionar multiplicador caso a mão jogada
+    // corresponda ao tipo especificado.
     static EfeitoCoringa addMultSeMaoPoker(int valor, MaoPoker maoPoker) {
         return ctx -> {
             if (ctx.getTipoMao() == maoPoker) {
@@ -77,12 +56,8 @@ public interface EfeitoCoringa {
         };
     }
 
-    /**
-     * Adiciona multiplicador incondicionalmente[cite: 20]..
-     * 
-     * @param valor Quantidade de multiplicador.
-     * @return Instância de EfeitoCoringa executável[cite: 20].
-     */
+    // Implementação do efeito de adicionar multiplicador.
+    // Passando o valor a adicionar ao multiplicador como parâmetro.
     static EfeitoCoringa addMult(int valor) {
         return ctx -> {
             ctx.adicionarMult(valor);
@@ -90,14 +65,8 @@ public interface EfeitoCoringa {
         };
     }
 
-    /**
-     * Adiciona ficha caso a mão jogada corresponda ao tipo
-     * especificado[cite: 20].
-     * 
-     * @param valor    Quantidade de multiplicador.
-     * @param maoPoker Nome da mão de poker exigida.
-     * @return Instância de EfeitoCoringa executável[cite: 20].
-     */
+    // Implementação do efeito de adicionar ficha caso a mão jogada corresponda ao
+    // tipo especificado.
     static EfeitoCoringa addFichaSeMaoPoker(int valor, MaoPoker maoPoker) {
         return ctx -> {
             if (ctx.getTipoMao() == maoPoker) {
@@ -107,6 +76,9 @@ public interface EfeitoCoringa {
         };
     }
 
+    // Implementação do efeito de adicionar ficha.
+    // Passando o valor a adicionar ao multiplicador como parâmetro.
+    // Porém diminui a quantidade de vezes que a mãoJogada pode ser jogada.
     static EfeitoCoringa addFichaMenosMao(int ficha, int dimiMao) {
         return ctx -> {
             ctx.adicionarFicha(ficha);
@@ -115,6 +87,8 @@ public interface EfeitoCoringa {
         };
     }
 
+    // Implementação de um bonûs para os números da sequência de Fibonacci
+    // (primeiros 5).
     static EfeitoCoringa addFibNumeros() {
         return ctx -> {
             OrdemDeValor[] fibNumeros = { OrdemDeValor.AS, OrdemDeValor.DOIS, OrdemDeValor.TRES, OrdemDeValor.CINCO,
@@ -129,6 +103,9 @@ public interface EfeitoCoringa {
         };
     }
 
+    // Implementação do efeito de alterar o tamanho da sequência de poker.
+    // Com esse valor qualquer sequência e flush será válida mesmo se jogada com 4
+    // cartas ou mais.
     static EfeitoCoringa alterarTamSeqPoker() {
         int novoTamanho = 4;
         return ctx -> {
@@ -137,6 +114,9 @@ public interface EfeitoCoringa {
         };
     }
 
+    // Implementação do efeito de alterar a quantidade de descartes da mão.
+    // Zera a quantidade de descartes da mão e adiciona 3 vezes que a maoJogada pode
+    // ser jogada.
     static EfeitoCoringa alterarDescartes() {
         return ctx -> {
             GameState.setQtdMaoDescarte(0);
@@ -145,6 +125,8 @@ public interface EfeitoCoringa {
         };
     }
 
+    // Implementação do efeito de multiplicar o multiplicador caso a carta auxiliar
+    // seja um Q ou K.
     static EfeitoCoringa multiplicarQK() {
         return ctx -> {
             Carta cartaAux = ctx.getCartaAuxiliar();
@@ -155,6 +137,8 @@ public interface EfeitoCoringa {
         };
     }
 
+    // Implementação do efeito de multiplicar o multiplicador caso a mão jogada
+    // seja de uma MaoPoker especifica (Carta alta,flush,full house,etc...).
     static EfeitoCoringa multiplicarMaoPoker(MaoPoker maoPoker, int multiplicador) {
         return ctx -> {
             if (ctx.getTipoMao() == maoPoker) {
@@ -164,6 +148,8 @@ public interface EfeitoCoringa {
         };
     }
 
+    // Implementação do efeito de multiplicar o multiplicador caso a carta auxiliar
+    // seja de um naipe sorteado aleatoriamente.
     static EfeitoCoringa multiplicarPorNaipe() {
         return ctx -> {
             Naipe[] naipes = Naipe.values();
@@ -175,6 +161,10 @@ public interface EfeitoCoringa {
         };
     }
 
+    // Implementação de um efeito que multiplica o multiplicador da mão de poker
+    // atual com base em um contador interno do Coringa.
+    // Quando o contador atinge 6, o multiplicador é quadruplicado e o contador é
+    // resetado.
     static EfeitoCoringa multiplicarPorMaoJogada() {
         return ctx -> {
             if (ctx.getCoringaAtual().getIncremento() == 6) {
@@ -188,20 +178,24 @@ public interface EfeitoCoringa {
         };
     }
 
+    // Implementação de um efeito que aumenta o nível da mão de poker jogada,
+    // melhorando seus atributos base.
     static EfeitoCoringa uparMaoPoker() {
         return ctx -> {
             int numRandom = GameState.getRandom().nextInt(4);
             // numeros de 0 a 4 para dar a sensação de 1/4 fiz se for um número 0 deu certo
             // a porcentagem
             if (numRandom == 0) {
-                ValidadorPoker.setListaMaosPoker(ctx.getTipoMao());
+                ValidadorPoker.getListaMaosPoker().get(ctx.getTipoMao()).uparMao();
             }
             return ctx;
         };
     }
 
-    //diahsiudhewiuhaw
-
+    // Implementação de um efeito que repete o efeito de um Coringa específico
+    // na mão de poker atual.
+    // O parâmetro posCoringa indica a posição do Coringa na lista de coringas do
+    // DeckCoringa.
     static EfeitoCoringa repetirCoringaEsp(int posCoringa) {
         return ctx -> {
             DeckCoringa.getMaoCoringa().get(posCoringa).efeitoCoringa(ctx);
@@ -209,6 +203,8 @@ public interface EfeitoCoringa {
         };
     }
 
+    // Implementação de um efeito que repete o efeito de todos os Coringas jogadas
+    // caso a OrdemDeValor da cartaAuxiliar seja um Dois, Tres, Quatro ou Cinco.
     static EfeitoCoringa repetirCoringaXNum() {
         return ctx -> {
             List<Coringa> mao = DeckCoringa.getMaoCoringa();
@@ -229,6 +225,10 @@ public interface EfeitoCoringa {
         };
     }
 
+    // Implementação do efeito do coringa Adaga Afiada.
+    // Que faz o seguinte retira o coringa a direita do coringa Adaga Afiada e
+    // adiciona o valor dele ao incremento do coringa Adaga Afiada que o adiciona ao
+    // multiplicador da mão de poker atual.
     static EfeitoCoringa deletarCorgDir() {
         return ctx -> {
             List<Coringa> mao = DeckCoringa.getMaoCoringa();
@@ -256,6 +256,7 @@ public interface EfeitoCoringa {
         };
     }
 
+    // Implementação do efeito que retira um coringa aleatório da mão de coringas
     static EfeitoCoringa deletarCorgRandom() {
         return ctx -> {
             List<Coringa> mao = DeckCoringa.getMaoCoringa();
@@ -282,6 +283,9 @@ public interface EfeitoCoringa {
         };
     }
 
+    // Método que serve para indicar que não está feito o método.
+    // É usado como um tapa buraco para efeitos que ainda não foram
+    // implementados.
     static EfeitoCoringa TODO() {
         return ctx -> {
             return ctx;

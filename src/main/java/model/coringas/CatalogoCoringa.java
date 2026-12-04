@@ -85,7 +85,8 @@ public enum CatalogoCoringa {
         ADAGACERIMONIAL(17, "Adaga Cerimonial", Raridade.INCOMUM, Gatilho.FINALMAO, 7, EfeitoCoringa.deletarCorgDir()),
 
         /** Multiplica o mult por 4x a cada 6 mão jogadas */
-        CARTALEALDADE(18, "Carta de Lealdade", Raridade.INCOMUM, Gatilho.FINALMAO, 7, EfeitoCoringa.multiplicarPorMaoJogada()),
+        CARTALEALDADE(18, "Carta de Lealdade", Raridade.INCOMUM, Gatilho.FINALMAO, 7,
+                        EfeitoCoringa.multiplicarPorMaoJogada()),
 
         /** Cada Ás,2,3,5,8 jogados dão 8 de multi */
         FIBONNACI(19, "Fibonnaci", Raridade.INCOMUM, Gatilho.PORCARTA, 7, EfeitoCoringa.addFibNumeros()),
@@ -111,10 +112,11 @@ public enum CatalogoCoringa {
         // TODO: ver como acumular valores nas cartas
         CAMINHANTE(25, "Caminhante", Raridade.INCOMUM, Gatilho.PORCARTA, 7, EfeitoCoringa.TODO()),
 
-        /** 3x mult se a MAOPOKER já tiver sido jogada 
+        /**
+         * 3x mult se a MAOPOKER já tiver sido jogada
          * TODO: Ver como ver quais foram as mão jogadas
          * Deve funcionar se criar um gameManager
-        */
+         */
         CARTAAFIADA(26, "Carta Afiada", Raridade.INCOMUM, Gatilho.FINALMAO, 7, EfeitoCoringa.TODO()),
 
         /**
@@ -130,14 +132,16 @@ public enum CatalogoCoringa {
          */
         FOGUETE(28, "Foguete", Raridade.INCOMUM, Gatilho.FINALRODADA, 7, EfeitoCoringa.TODO()),
 
-        /** +1$ a cada 5$ que o jogador possua (limite == 5) 
+        /**
+         * +1$ a cada 5$ que o jogador possua (limite == 5)
          * TODO: Ajeitar valores de economia
-        */
+         */
         PARALUA(29, "Para a lua", Raridade.INCOMUM, Gatilho.FINALRODADA, 7, EfeitoCoringa.TODO()),
 
-        /** +2 fichas a cada 1$ que o jogador possua (sem limite) .
+        /**
+         * +2 fichas a cada 1$ que o jogador possua (sem limite) .
          * TODO: Ajeitar valores de economia
-        */
+         */
         TOURO(30, "Touro", Raridade.INCOMUM, Gatilho.FINALMAO, 7, EfeitoCoringa.TODO()),
 
         /* --------- CORINGAS RAROS --------- */
@@ -156,7 +160,8 @@ public enum CatalogoCoringa {
          * Cada carta jogada com (Naipe aleatório) dá 1,5x de mult (Troca de naipe no
          * fim da rodada)
          */
-        // Feito da maneira que eu aleatorizo na hora e ai vejo se a carta é do naipe sorteado
+        // Feito da maneira que eu aleatorizo na hora e ai vejo se a carta é do naipe
+        // sorteado
         ANTIG0(34, "Coringa Antigo", Raridade.RARO, Gatilho.PORCARTA, 8, EfeitoCoringa.multiplicarPorNaipe()),
 
         /**
@@ -186,28 +191,28 @@ public enum CatalogoCoringa {
 
         /** +1x se uma carta da REALEZA é destruída(valor Acumulativo Coringa) */
         // TODO: ver como acumular valores
-        CAINO(41, "Caino", Raridade.LENDARIO, Gatilho.FINALMAO,15, EfeitoCoringa.TODO()),
+        CAINO(41, "Caino", Raridade.LENDARIO, Gatilho.FINALMAO, 15, EfeitoCoringa.TODO()),
 
         /** K e Q jogados dão 2x mult */
-        TRIBOULET(42, "Triboulet", Raridade.LENDARIO, Gatilho.PORCARTA,15, EfeitoCoringa.multiplicarQK()),
+        TRIBOULET(42, "Triboulet", Raridade.LENDARIO, Gatilho.PORCARTA, 15, EfeitoCoringa.multiplicarQK()),
 
         /**
          * +1x mult a cada 23 descartes após a ter essa carta(valor Acumulativo do
          * Coringa)
          */
         // TODO: ver como acumular valores
-        YORICK(43, "Yorick", Raridade.LENDARIO, Gatilho.FINALMAO,15, EfeitoCoringa.TODO()),
+        YORICK(43, "Yorick", Raridade.LENDARIO, Gatilho.FINALMAO, 15, EfeitoCoringa.TODO()),
 
         /** Desativa o efeito do BossBlind */
-        CHICOT(44, "Chicot", Raridade.LENDARIO, Gatilho.PASSIVO,15, EfeitoCoringa.TODO()),
+        CHICOT(44, "Chicot", Raridade.LENDARIO, Gatilho.PASSIVO, 15, EfeitoCoringa.TODO()),
 
         /**
          * Cria uma cópia negativa de um Consumível aleatório que o jogador possua
          * TODO: Fazer os consumíveis
          */
-        PERKEO(45, "Perkeo", Raridade.LENDARIO, Gatilho.PASSIVO,15, EfeitoCoringa.TODO());
+        PERKEO(45, "Perkeo", Raridade.LENDARIO, Gatilho.PASSIVO, 15, EfeitoCoringa.TODO());
 
-        /* ------------------ ATRIBUTOS DO ENUM ------------------ */
+        /* ------------------ ATRIBUTOS ------------------ */
 
         private final int idJoker;
         private final String nome;

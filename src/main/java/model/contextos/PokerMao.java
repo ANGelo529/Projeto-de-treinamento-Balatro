@@ -8,7 +8,7 @@ import model.enums.MaoPoker;
  */
 public class PokerMao {
 
-    /* ------------------ VARIÁVEIS ------------------ */
+    /* ------------------ ATRIBUTOS ------------------ */
 
     /** Quantidade base de fichas concedidas pela mão */
     private long ficha;
@@ -24,14 +24,6 @@ public class PokerMao {
 
     /* ------------------ CONSTRUTORES ------------------ */
 
-    /**
-     * Construtor para definir ficha, multiplicador e nível da mão.
-     * 
-     * @param ficha         Valor base em fichas.
-     * @param multi         Valor base do multiplicador.
-     * @param nivel         Nível inicial.
-     * @param nomeMaoJogada nomeMaoJogada
-     */
     public PokerMao(long ficha, long multi, int nivel, MaoPoker nomeMaoJogada) {
         this.ficha = ficha;
         this.multi = multi;
@@ -39,16 +31,15 @@ public class PokerMao {
         this.nomeMaoJogada = nomeMaoJogada;
     }
 
-    /** Construtor padrão sem parâmetros. */
     public PokerMao() {
     }
 
-    /* ------------------ MÉTODOS DE NEGÓCIO ------------------ */
+    /* ------------------ MÉTODOS ------------------ */
 
     /**
      * Incrementa o nível da mão e melhora os seus atributos base.
      * Aumenta a ficha e o multiplicador em 50% do seu valor atual (usando divisão
-     * inteira truncada).
+     * inteira).
      */
     public void uparMao() {
         this.nivel++;

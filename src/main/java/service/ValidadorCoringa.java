@@ -7,6 +7,9 @@ import model.contextos.ContextoMao;
 import model.coringas.Coringa;
 import model.enums.Gatilho;
 
+/* 
+ * Classe que lida com a validação dos coringas no jogo.
+ */
 public class ValidadorCoringa {
     /*
      * TODO: terminar implementação
@@ -36,17 +39,9 @@ public class ValidadorCoringa {
 
     }
 
-    /**
-     * Executa os coringas que reagem apenas no final do cálculo do round
-     * (Gatilho.FINALMAO).
-     * 
-     * ATENÇÃO (BUG DE ESTADO RESIDUAL): O objeto 'contextoMao' mantém a
-     * 'cartaAuxiliar'
-     * referente à última carta iterada no método anterior. Se algum coringa de
-     * FINALMAO
-     * tentar acessar 'getCartaAuxiliar()', estará avaliando uma carta residual em
-     * vez do contexto global.
-     */
+    // Executa um loop para todos os coringas com gatilho FINALMAO.
+    // Deve ser usado sempre ao final de uma rodada, após todas as cartas terem sido
+    // pontuadas.
     public static void verificarCoringasFinalRound(ContextoMao contextoMao,
             ArrayList<Coringa> maoCoringa) {
         Gatilho tempoDeAtivicao;

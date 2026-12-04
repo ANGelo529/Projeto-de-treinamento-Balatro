@@ -5,55 +5,41 @@ import model.coringas.Coringa;
 import model.enums.Gatilho;
 
 /**
- * Classe de fábrica (Factory Pattern) responsável pela criação e instanciação 
- * dos objetos Coringa a partir das definições contidas no CatalogoCoringa[cite: 21].
+ * Classe de fábrica (Factory Pattern) responsável pela criação e instanciação
+ * dos objetos Coringa a partir das definições contidas no CatalogoCoringa.
  */
 public class CoringaFactory {
 
-    /**
-     * Instancia um Coringa assumindo o tempo de ativação padrão (Gatilho.PORCARTA)[cite: 21].
-     * 
-     * @param coringaAux Item do catálogo[cite: 21].
-     * @return Nova instância de Coringa[cite: 21].
-     */
-    private static Coringa criarCoringa(CatalogoCoringa coringaAux){
+    // Cria uma instância de Coringa a partir do catálogo de coringas.
+    // Usando como padrão o tempo de ativação PORCARTA, que é o mais comum para a
+    // maioria dos coringas.
+    private static Coringa criarCoringa(CatalogoCoringa coringaAux) {
         return new Coringa(
-            coringaAux.getIdJoker(), 
-            coringaAux.getNome(), 
-            coringaAux.getRaridade(), 
-            coringaAux.getPreco(), 
-            coringaAux.getEfeitoCoringa()
-        );
+                coringaAux.getIdJoker(),
+                coringaAux.getNome(),
+                coringaAux.getRaridade(),
+                coringaAux.getPreco(),
+                coringaAux.getEfeitoCoringa());
     }
 
-    /**
-     * Instancia um Coringa mantendo explicitamente o tempo de ativação definido no catálogo (ex: FINALMAO, PASSIVO)[cite: 21].
-     * 
-     * @param coringa Item do catálogo[cite: 21].
-     * @return Nova instância de Coringa[cite: 21].
-     */
+    // Cria uma instância de Coringa a partir do catálogo de coringas, mas com
+    // tempo de ativação específico, útil para coringas que não seguem o padrão
+    // PORCARTA.
     private static Coringa criarCoringaTempoDeAtivacao(CatalogoCoringa coringa) {
         return new Coringa(
-            coringa.getIdJoker(), 
-            coringa.getNome(), 
-            coringa.getRaridade(), 
-            coringa.getTempoDeAtivicao(), 
-            coringa.getPreco(),
-            coringa.getEfeitoCoringa()
-        );
+                coringa.getIdJoker(),
+                coringa.getNome(),
+                coringa.getRaridade(),
+                coringa.getTempoDeAtivicao(),
+                coringa.getPreco(),
+                coringa.getEfeitoCoringa());
     }
 
-    /**
-     * Busca um Coringa pelo seu ID no catálogo e retorna uma nova instância configurada[cite: 21].
-     * 
-     * @param id Identificador único do Coringa[cite: 21].
-     * @return Objeto Coringa pronto para uso no jogo[cite: 21].
-     * @throws IllegalArgumentException Caso o ID não exista no catálogo[cite: 21].
-     */
+    // Busca um Coringa pelo seu ID no catálogo e retorna uma nova instância
+    // configurada.
     public static Coringa getCoringaPorId(int id) {
         for (CatalogoCoringa coringa : CatalogoCoringa.values()) {
             if (coringa.getIdJoker() == id) {
-                // Redireciona para o construtor adequado conforme o gatilho de ativação[cite: 21]
                 if (coringa.getTempoDeAtivicao().equals(Gatilho.PORCARTA)) {
                     return criarCoringa(coringa);
                 } else {
@@ -61,7 +47,7 @@ public class CoringaFactory {
                 }
             }
         }
-        
+
         throw new IllegalArgumentException("Coringa não encontrado com ID: " + id);
     }
 }

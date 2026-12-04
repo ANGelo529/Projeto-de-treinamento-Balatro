@@ -6,10 +6,20 @@ import factory.CoringaFactory;
 import model.coringas.Coringa;
 import util.TesteSaida;
 
+/* 
+ * Classe que lida com o controle da loja do jogo.
+* Ela é responsável por sortear coringas e consumíveis para o jogador,
+* bem como gerenciar a interação do jogador com a loja.
+ */
 public class ShopState {
 
+    // ------------------ MÉTODOS ------------------ //
+
+    // Método principal que controla a lógica da loja.
+    // Ele sorteia coringas e consumíveis, exibe-os para o jogador e
+    // gerencia a interação do jogador com a loja.
     public static void controleLoja() {
-        
+
         Coringa[] coringaSorteados = criarCoringaSorteados();
         // Consumivel[] consumiveis = criarConsumiveisSorteados;
         TesteSaida.printItensLoja(coringaSorteados);

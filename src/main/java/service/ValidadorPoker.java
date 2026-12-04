@@ -27,21 +27,18 @@ public class ValidadorPoker {
     private final static OrdemDeValor[] ordemDeValores = OrdemDeValor.values();
     /* ------------------ MÉTODOS ------------------ */
 
-    /**
-     * Calcula o resultado de uma jogada, contando a frequência de naipes e valores,
-     * determinando a melhor mão de poker pontuada e acionando a verificação dos
-     * coringas.
-     * 
-     * @param maoJogada  Lista de cartas selecionadas pelo jogador para a
-     *                   jogada[cite: 1]
-     * @param maoCoringa Lista de coringas ativos/equipados no momento[cite: 1]
-     */
+    // Calcula a pontuação de uma mão de Poker com base nas cartas jogadas e nos
+    // efeitos de Coringas aplicáveis.
+    // Retorna um objeto PokerMao contendo a pontuação final (Fichas, Multiplicador
+    // e Nível) da mão.
     public static PokerMao calcularJogada(ContextoMao ctx) {
-        int[] qtdNaipes = new int[4]; // Contador para os 4 naipes (Ouros, Copas, Espadas, Paus)
-        int[] qtdOrdemDeValor = new int[13]; // Contador para as 13 ordens de valor (Ás até Rei)
+        int[] qtdNaipes = new int[4];
+        int[] qtdOrdemDeValor = new int[13];
         ArrayList<Carta> maoJogada = ctx.getCartasJogadas();
 
         // Preenche os vetores de frequência com base nas cartas da mão
+        // Para que depois possam ser avaliadas as combinações de Poker
+        // (ex:Par,Trinca,Flush, etc.)
         for (int i = 0; i < maoJogada.size(); i++) {
             int naipe = maoJogada.get(i).getNaipe().ordinal();
             int ordemDeValor = Carta.descobrirPosOrdemDeValor(maoJogada.get(i).getOrdemDeValor());
@@ -49,20 +46,15 @@ public class ValidadorPoker {
             qtdOrdemDeValor[ordemDeValor]++;
         }
 
-        // Avalia qual é a combinação da mão e retorna seus pontos base[cite: 1]
         return verificarJogada(qtdOrdemDeValor, qtdNaipes, ctx);
 
     }
 
-    /**
-     * Avalia o vetor de frequências seguindo a hierarquia do Poker (da mão mais
-     * alta para a mais baixa).
-     * 
-     * @param qtdOrdemDeValor Vetor com a contagem de cartas por valor[cite: 1]
-     * @param qtdNaipe        Vetor com a contagem de cartas por naipe[cite: 1]
-     * @return Objeto {@link Ponto} com Fichas, Multiplicador e o Enum da mão
-     *         identificada[cite: 1]
-     */
+    // Verifica a combinação de cartas jogadas e retorna a pontuação correspondente.
+    // O método percorre uma lista de validações de mãos de Poker em ordem
+    // hierárquica, retornando a primeira combinação válida encontrada.
+    // Caso nenhuma combinação seja encontrada, retorna uma pontuação padrão de
+    // Carta Alta.
     public static PokerMao verificarJogada(int[] qtdOrdemDeValor, int[] qtdNaipe, ContextoMao ctx) {
         // Mapeamento booleano ordenado pela hierarquia tradicional de mãos de
         // poker[cite: 1]
@@ -94,6 +86,11 @@ public class ValidadorPoker {
         return new PokerMao();
     }
 
+    // Adiciona as fichas à pontuação final com base nas combinações válidas
+    // encontradas.
+    // O método percorre o vetor de combinações válidas e, para cada combinação
+    // encontrada, chama o método correspondente para calcular e adicionar as fichas
+    // à pontuação final.
     private static void adicionarFichas(boolean[] jogadasVerificadas, int[] qtdOrdemDeValor, int[] qtdNaipe,
             ContextoMao ctx) {
         for (int i = 0; i < jogadasVerificadas.length; i++) {
@@ -231,7 +228,7 @@ public class ValidadorPoker {
                 }
             } else {
                 pontosPontuados = new int[5];
-                qtdValidos = 0; // Reseta a contagem se a sequência for interrompida
+                qtdValidos = 0;
             }
         }
 
@@ -315,30 +312,10 @@ public class ValidadorPoker {
         return true;
     }
 
-    /* ------------------ GETTERS & SETTERS ------------------ */
-
-    public static HashMap<MaoPoker, PokerMao> getListaMaosPoker() {
-        return listaMaosPoker;
-    }
-
-    public static void setListaMaosPoker(HashMap<MaoPoker, PokerMao> listaMaosPoker) {
-        ValidadorPoker.listaMaosPoker = listaMaosPoker;
-    }
-
-    public static void setListaMaosPoker(MaoPoker maoPoker) {
-        int ficha = (int) (ValidadorPoker.listaMaosPoker.get(maoPoker).getFicha() * 1.5);
-        int multi = (int) (ValidadorPoker.listaMaosPoker.get(maoPoker).getMulti() * 1.5);
-        int nivel = ValidadorPoker.listaMaosPoker.get(maoPoker).getNivel() + 1;
-        PokerMao auxPonto = new PokerMao(ficha, multi, nivel, maoPoker);
-        ValidadorPoker.listaMaosPoker.put(maoPoker, auxPonto);
-    }
-
-    /**
-     * Inicializa a tabela padrão de pontuações bases (Fichas e Multiplicadores)
-     * para cada mão de Poker.
-     * 
-     * @return HashMap populado com as pontuações iniciais
-     */
+    // Inicializa a lista de mãos de Poker com suas pontuações base (Fichas e
+    // Multiplicador).
+    // A lista é organizada em ordem hierárquica, do Straight Flush (mais valioso) à
+    // Carta Alta (menos valioso).
     public static HashMap<MaoPoker, PokerMao> startListaMaosPoker() {
         HashMap<MaoPoker, PokerMao> aux = new HashMap<>();
         int[] fichas = { 5, 10, 20, 30, 30, 35, 40, 60, 100 };
@@ -351,6 +328,16 @@ public class ValidadorPoker {
         }
 
         return aux;
+    }
+
+    /* ------------------ GETTERS & SETTERS ------------------ */
+
+    public static HashMap<MaoPoker, PokerMao> getListaMaosPoker() {
+        return listaMaosPoker;
+    }
+
+    public static void setListaMaosPoker(HashMap<MaoPoker, PokerMao> listaMaosPoker) {
+        ValidadorPoker.listaMaosPoker = listaMaosPoker;
     }
 
     public static int getTamSeqMaoPoker() {

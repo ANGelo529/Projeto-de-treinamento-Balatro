@@ -14,13 +14,18 @@ import model.usuario.Usuario;
 import service.ValidadorCoringa;
 import service.ValidadorPoker;
 
+/*  Classe que representa o estado do jogo.
+* Inclui informações sobre a rodada atual, pontuação, blinds e outros aspectos do jogo.
+* Porém também é responsável por gerenciar a lógica de controle do jogo, 
+* incluindo a execução das rodadas, verificação de vitórias e gerenciamento de coringas.
+*/
 public class GameState {
     /* ------------------ ATRIBUTOS ------------------ */
 
     private static int idGameState;
     private static int tamanhoMao = 8;
-    private static int qtdMao = 3; // Quantidade de jogadas restantes na rodada
-    private static int qtdMaoDescarte = 3; // Quantidade de descartes restantes na rodada
+    private static int qtdMao = 3;
+    private static int qtdMaoDescarte = 3;
     private static long pontosAtuais = 0;
     private static String seed;
     private static int dinheiro = 0;
@@ -34,12 +39,15 @@ public class GameState {
 
     /* ------------------ MÉTODOS ------------------ */
 
+    // Inicia o estado do jogo com uma seed específica para sorteios aleatórios.
     public static void iniciarSeed(String seedParaSortear) {
         GameState.setRandom(new Random(seedParaSortear.hashCode()));
         GameState.setSeed(seedParaSortear);
         // Lembrar de implementar o INSERT da seed aqui
     }
 
+    // Inicia uma nova rodada do jogo, configurando o baralho, blinds e atualizando
+    // o estado do jogo.
     public static void iniciarRodada() {
         GameStateDAO.receberDados(usuario);
         if (DeckCartaDao.verificarExistente()) {
@@ -61,6 +69,11 @@ public class GameState {
         // talvez usar insert
     }
 
+    // Controla o fluxo do jogo, incluindo a execução das rodadas, verificação de
+    // vitórias e gerenciamento de coringas.
+    // É o loop principal do jogo, onde o jogador joga cartas, aplica efeitos de
+    // coringas e verifica se venceu a rodada até ir para a loja e repetir esse
+    // processo até chega no Ante 8 ou +.
     public static void controleJogo() {
         iniciarRodada();
         TesteSaida.printBlidsAtuais();
@@ -79,7 +92,7 @@ public class GameState {
 
             if (jogarCarta) {
                 ctx.setPontos(ValidadorPoker.calcularJogada(ctx));
-                verificarCoringasCartas(ctx);
+                DeckCoringa.verificarCoringa(ctx, DeckCoringa.getMaoCoringa());
                 System.out.println("Fichas: " + ctx.getFichas());
                 System.out.println("Multi: " + ctx.getMulti());
                 System.out.println("Pontos pontuados: " + ctx.getFichas() * ctx.getMulti());
@@ -113,6 +126,8 @@ public class GameState {
         ShopState.controleLoja();
     }
 
+    // Verifica se o jogador venceu a rodada atual com base nas fichas,
+    // multiplicador e no valor do blind atual.
     private static boolean verificarVitoria(ContextoMao ctx) {
         long fichas = ctx.getPontos().getFicha();
         long multi = ctx.getPontos().getMulti();
@@ -124,15 +139,16 @@ public class GameState {
         return false;
     }
 
+    // Incrementa o dinheiro do jogador com base no valor do blind atual.
+    // Serve principalmente como uma simplificação para encapsular a lógica de
+    // recebimento de dinheiro ao vencer uma rodada.
     private static void receberDinheiro() {
         dinheiro += Ante.getBlindsAtuais()[posBlindAtual].getDinheiroAoGanhar();
     }
 
-    private static void verificarCoringasCartas(ContextoMao ctx) {
-        ValidadorCoringa.verificarCoringasPorCarta(ctx, ctx.getCartasJogadas(), DeckCoringa.getMaoCoringa());
-        ValidadorCoringa.verificarCoringasFinalRound(ctx, DeckCoringa.getMaoCoringa());
-    }
-
+    // Reseta os valores do jogo, incluindo o baralho e a mão do jogador.
+    // Servindo como uma simplificação para encapsular a lógica de reinicialização
+    // do estado do jogo.
     public static void resetarValores() {
         DeckCarta.getBaralhoJogo().clear();
         DeckCarta.getMaoJogador().clear();

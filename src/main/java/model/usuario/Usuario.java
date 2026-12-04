@@ -2,22 +2,26 @@ package model.usuario;
 
 import java.util.Scanner;
 
+// Classe que representa um usuário no sistema.
 public class Usuario {
+    // ------------------------------ ATRIBUTOS -----------------------------
     private int id_Usuario;
     private String nome;
     private String senha;
     private boolean jogoAtivo = false;
 
+    // ------------------------------ CONSTRUTORES -----------------------------
     public Usuario(String nome, String senha, boolean jogoAtivo) {
         this.nome = nome;
         this.senha = senha;
         this.jogoAtivo = jogoAtivo;
     }
-    
+
     public Usuario() {
     }
 
-    public static Usuario definirUsuario(){
+    // ------------------------------ MÉTODOS -----------------------------
+    public static Usuario definirUsuario() {
         Scanner LER = new Scanner(System.in);
         Usuario usuario = new Usuario();
         System.out.println("INFORME SEU NOME DE USUARIO E SUA SENHA");
@@ -29,6 +33,7 @@ public class Usuario {
         return usuario;
     }
 
+    // ------------------------------ GETTERS E SETTERS ----------------------------
     public int getId_Usuario() {
         return id_Usuario;
     }

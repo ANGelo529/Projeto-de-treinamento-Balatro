@@ -5,7 +5,10 @@ import model.efeitos.EfeitoCoringa;
 import model.enums.*;
 
 /**
- * Representa uma instância concreta de um Coringa em tempo de execução no jogo.
+ * Classe que representa um Coringa no jogo. Cada Coringa possui um
+ * identificador
+ * único, nome, raridade, modificador, gatilho de ativação, preço e efeito
+ * associado.
  */
 public class Coringa {
 
@@ -19,9 +22,6 @@ public class Coringa {
     private Gatilho tempoDeAtivicao;
     private float preco;
     private int incremento = 0;
-    /**
-     * Comportamento executável (interface funcional/lambda) do efeito do Coringa
-     */
     private EfeitoCoringa efeitoCoringa;
 
     /* ------------------ CONSTRUTORES ------------------ */
@@ -56,13 +56,9 @@ public class Coringa {
 
     /* ------------------ MÉTODOS DE NEGÓCIO ------------------ */
 
-    /**
-     * Aplica a regra de negócio/efeito deste Coringa sobre o contexto da mão
-     * jogada.
-     * 
-     * @param maoCarta Contexto atual do cálculo de pontuação.
-     * @return O objeto ContextoMao modificado após a aplicação do efeito.
-     */
+    // Aplica o efeito do Coringa ao contexto da mão de poker fornecido.
+    // Serve como uma simplificação para encapsular a lógica de ativação do efeito
+    // do Coringa.
     public ContextoMao efeitoCoringa(ContextoMao maoCarta) {
         return this.efeitoCoringa.aplicarEfeito(maoCarta);
     }

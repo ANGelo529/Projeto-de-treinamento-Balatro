@@ -10,7 +10,10 @@ import java.util.ArrayList;
 import factory.CoringaFactory;
 
 /**
- * Gerenciador e executor do conjunto de Coringas equipados pelo jogador.
+ * Classe que representa um deck de coringas no jogo.
+ * O deck é uma coleção de objetos Coringa.
+ * Que permite a gestão e manipulação dos coringas disponíveis para o
+ * jogador.
  */
 public class DeckCoringa {
     /* ------------------ ATRIBUTOS ------------------ */
@@ -19,6 +22,10 @@ public class DeckCoringa {
     private static ArrayList<Coringa> maoCoringa = new ArrayList<>();// Lista de Coringas equipados
 
     /* ------------------ MÉTODOS ------------------ */
+
+    // Adiciona um Coringa ao deck, verificando se o limite de coringas foi
+    // atingido.
+    // Se o limite for atingido, exibe uma mensagem de erro.
     public static void addCoringa(int idCorg) {
         if (DeckCoringa.maoCoringa.size() + 1 > GameState.getLimiteCoringas()) {
             System.out.println("Não é possível adicionar mais coringas você chegou ao limite de espaços");
@@ -28,20 +35,20 @@ public class DeckCoringa {
         }
     }
 
+    // Remove um todos os coringas que a mão possua atualmente.
+    // TODO: remover também do banco de dados e não apenas da lista em memória.
     public static void delTodosCoringas() {
         maoCoringa.clear();
         System.out.println("Mao coringa esvaziada");
     }
 
-    /**
-     * Ponto de entrada estático para processar e aplicar todos os efeitos de
-     * Coringas na mão.
-     * TODO: Verificar utilidade desse método provavelmente chamada direta dos
-     * métodos auxiliares seja mais útil
-     * 
-     * @param contextoMao Estado atual do cálculo da mão.
-     * @param maoCoringa  Lista dos coringas equipados a serem testados.
-     */
+    // Verifica e aplica os efeitos dos coringas na mão de poker atual.
+    // Serve como simplificação para generalizar a lógica de ativação dos efeitos
+    // dos coringas.
+    // O método é dividido em etapas:
+    // 1º Passo: Dispara os coringas que reagem a cada carta pontuada
+    // individualmente.
+    // 2º Passo: Dispara os coringas que reagem ao valor final da mão inteira.
     public static void verificarCoringa(ContextoMao contextoMao, ArrayList<Coringa> maoCoringa) {
         ArrayList<Carta> cartasJogadas = contextoMao.getCartasJogadas();
 
