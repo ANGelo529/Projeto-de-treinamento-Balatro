@@ -34,7 +34,7 @@ CREATE TABLE carta_instancia (
     selo VARCHAR(30),
     edicao VARCHAR(30),
     tipo_de_carta VARCHAR(30),
-    posicao_carta VARCHAR(10),
+    posicao_carta VARCHAR(100),
     CONSTRAINT fk_carta_game_state FOREIGN KEY (id_game_state) REFERENCES game_state (id_game_state) ON DELETE CASCADE 
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 

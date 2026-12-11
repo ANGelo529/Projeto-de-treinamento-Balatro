@@ -20,6 +20,82 @@ public class DeckCartaDao {
      * Ele considera todas as cartas inicialmente como "BARALHO" ou seja
      * Por padrão todas as cartas estão no baralho
      */
+    // public static void inserirBaralho() {
+    // String sql = "INSERT INTO carta_instancia
+    // (id_game_state,ordem_de_valor,naipe,melhoria,selo,edicao,tipo_de_carta,posicao_carta)
+    // VALUES (?,?,?,?,?,?,?,?);";
+    // try (Connection conexao = Conexao.conectarBD();
+    // PreparedStatement stmt = conexao.prepareStatement(sql,
+    // Statement.RETURN_GENERATED_KEYS);) {
+    // conexao.setAutoCommit(false);
+    // try {
+
+    // for (Naipe naipe : Naipe.values()) {
+
+    // stmt.clearBatch();
+    // ArrayList<Carta> cartasInseridas = new ArrayList<>();
+    // ArrayList<Carta> cartas = DeckCarta.getBaralhoJogo().get(naipe);
+    // if (cartas == null)
+    // continue;
+    // for (Carta carta : cartas) {
+    // stmt.setInt(1, GameState.getIdGameState());
+    // stmt.setString(2, carta.getOrdemDeValor().getNomeSimplificado());
+    // stmt.setString(3, carta.getNaipe().getNomeExibicao());
+    // stmt.setString(4, carta.getMelhoria());
+    // stmt.setString(5, carta.getSelo());
+    // stmt.setString(6, carta.getEdicao());
+    // stmt.setString(7, carta.getTipoDeCarta());
+    // stmt.setString(8, "BARALHO");
+    // stmt.addBatch();
+    // cartasInseridas.add(carta);
+    // }
+
+    // stmt.executeBatch();
+
+    // try (ResultSet rs = stmt.getGeneratedKeys();) {
+    // int i = 0;
+    // while (rs.next() && i < cartasInseridas.size()) {
+    // int idGerado = rs.getInt(1);
+    // cartasInseridas.get(i).setIdCarta(idGerado);
+    // System.out.println("ID gerado para a carta "
+    // + cartasInseridas.get(i).getOrdemDeValor().getNomeSimplificado() +
+    // " de naipe " + cartasInseridas.get(i).getNaipe().getNomeExibicao() + ": "
+    // + idGerado);
+    // i++;
+    // }
+
+    // if (i != cartasInseridas.size()) {
+    // throw new SQLException("Quantidade de IDs gerados (" + i +
+    // ") diferente da quantidade de cartas inseridas (" + cartasInseridas.size() +
+    // ") para o naipe " + naipe);
+    // }
+    // }
+
+    // DeckCarta.getBaralhoJogo().put(naipe, new ArrayList<>(cartasInseridas));
+    // }
+
+    // conexao.commit();
+    // } catch (Exception e) {
+    // try {
+    // conexao.rollback();
+    // } catch (SQLException rollbackEx) {
+    // e.addSuppressed(rollbackEx);
+    // }
+    // throw e;
+    // } finally {
+    // conexao.setAutoCommit(true);
+    // }
+
+    // // System.out.println("Baralho padrão inserido com sucesso! Total de cartas:
+    // " +
+    // // cartasInseridas.size());
+
+    // } catch (Exception e) {
+    // throw new RuntimeException("Erro ao inserir as cartas do Baralho " +
+    // e.getMessage(), e);
+    // }
+
+    // }
     public static void inserirBaralho() {
         String sql = "INSERT INTO carta_instancia (id_game_state,ordem_de_valor,naipe,melhoria,selo,edicao,tipo_de_carta,posicao_carta) VALUES (?,?,?,?,?,?,?,?);";
         try (Connection conexao = Conexao.conectarBD();
@@ -54,6 +130,7 @@ public class DeckCartaDao {
                         while (rs.next() && i < cartasInseridas.size()) {
                             int idGerado = rs.getInt(1);
                             cartasInseridas.get(i).setIdCarta(idGerado);
+                            DeckCarta.getBaralho().get(naipe).get(i).setIdCarta(idGerado);
                             System.out.println("ID gerado para a carta "
                                     + cartasInseridas.get(i).getOrdemDeValor().getNomeSimplificado() +
                                     " de naipe " + cartasInseridas.get(i).getNaipe().getNomeExibicao() + ": "

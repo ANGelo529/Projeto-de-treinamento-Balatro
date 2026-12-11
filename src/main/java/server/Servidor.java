@@ -23,6 +23,7 @@ import model.usuario.Usuario;
 import factory.CoringaFactory;
 import validation.ValidadorPoker;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -46,12 +47,10 @@ public class Servidor {
         Javalin app = Javalin.create(config -> {
 
             config.staticFiles.add(
-                "Projeto-de-treinamento-Balatro/frontend/views",
-                Location.EXTERNAL
-            ); //configurando o caminho para os arquivos estáticos do frontend
+                    "Projeto-de-treinamento-Balatro/frontend/views",
+                    Location.EXTERNAL); // Configurando o caminho para os arquivos estáticos do frontend
 
-            
-            // login
+            // Login
             config.routes.post("/api/login", ctx -> {
                 try {
                     Map<String, Object> dados = ctx.bodyAsClass(Map.class);
@@ -63,8 +62,7 @@ public class Servidor {
 
                     if (usuario == null) {
                         ctx.status(401).json(Map.of(
-                            "mensagem", "Usuário ou senha incorretos."
-                        ));
+                                "mensagem", "Usuário ou senha incorretos."));
                         return;
                     }
 
@@ -73,7 +71,8 @@ public class Servidor {
                     if (GameStateDAO.verificarGameStateExistente(usuario)) {
                         GameState.inicializarDados();
                     } else {
-                        GameState.iniciarSeed("MVP2026");
+                        LocalDateTime agora = LocalDateTime.now();
+                        GameState.iniciarSeed(agora.toString());
                         GameStateDAO.inserirGeral(usuario);
                         GameState.inicializarDados();
                     }
@@ -81,29 +80,24 @@ public class Servidor {
                     DeckCoringaDAO.receberDados(GameState.getIdGameState());
 
                     Ante.setBlindsAtuais(
-                        Ante.atualizarBlind(GameState.getAnteAtual())
-                    );
+                            Ante.atualizarBlind(GameState.getAnteAtual()));
 
                     blindVencido = false;
                     mesaAtual.clear();
 
                     ctx.json(Map.of(
-                        "mensagem", "Login realizado!",
-                        "usuario", Map.of(
-                            "id", usuario.getId_Usuario(),
-                            "nome", usuario.getNome()
-                        )
-                    ));
+                            "mensagem", "Login realizado!",
+                            "usuario", Map.of(
+                                    "id", usuario.getId_Usuario(),
+                                    "nome", usuario.getNome())));
 
                 } catch (Exception e) {
                     ctx.status(500).json(Map.of(
-                        "erro", e.getMessage()
-                    ));
+                            "erro", e.getMessage()));
                 }
             });
 
-
-            // Ccadastro
+            // Cadastro
             config.routes.post("/api/usuarios", ctx -> {
                 try {
                     Map<String, Object> dados = ctx.bodyAsClass(Map.class);
@@ -113,8 +107,7 @@ public class Servidor {
 
                     if (nome.isBlank() || senha.isBlank()) {
                         ctx.status(400).json(Map.of(
-                            "mensagem", "Preencha usuário e senha."
-                        ));
+                                "mensagem", "Preencha usuário e senha."));
                         return;
                     }
 
@@ -122,13 +115,11 @@ public class Servidor {
                     UsuarioDAO.inserir(usuario);
 
                     ctx.json(Map.of(
-                        "mensagem", "Cadastro realizado com sucesso!"
-                    ));
+                            "mensagem", "Cadastro realizado com sucesso!"));
 
                 } catch (Exception e) {
                     ctx.status(400).json(Map.of(
-                        "erro", e.getMessage()
-                    ));
+                            "erro", e.getMessage()));
                 }
             });
             // iniciar partida
@@ -136,8 +127,7 @@ public class Servidor {
                 try {
                     if (GameState.getUsuario() == null) {
                         ctx.status(401).json(Map.of(
-                            "erro", "Faça login primeiro."
-                        ));
+                                "erro", "Faça login primeiro."));
                         return;
                     }
 
@@ -156,8 +146,7 @@ public class Servidor {
 
                 } catch (Exception e) {
                     ctx.status(500).json(Map.of(
-                        "erro", e.getMessage()
-                    ));
+                            "erro", e.getMessage()));
                 }
             });
             // jogar cartas
@@ -168,15 +157,13 @@ public class Servidor {
 
                     if (blindVencido) {
                         ctx.status(400).json(Map.of(
-                            "erro", "Você já venceu este Blind."
-                        ));
+                                "erro", "Você já venceu este Blind."));
                         return;
                     }
 
                     if (GameState.getQtdMao() <= 0) {
                         ctx.status(400).json(Map.of(
-                            "erro", "Você não tem mais mãos disponíveis."
-                        ));
+                                "erro", "Você não tem mais mãos disponíveis."));
                         return;
                     }
 
@@ -184,8 +171,7 @@ public class Servidor {
 
                     if (ids.isEmpty() || ids.size() > 5) {
                         ctx.status(400).json(Map.of(
-                            "erro", "Selecione entre 1 e 5 cartas."
-                        ));
+                                "erro", "Selecione entre 1 e 5 cartas."));
                         return;
                     }
 
@@ -194,65 +180,57 @@ public class Servidor {
                     ContextoMao contexto = new ContextoMao();
 
                     contexto.setCartasJogadas(
-                        DeckCarta.jogarCartas(posicoes)
-                    );
+                            DeckCarta.jogarCartas(posicoes));
 
                     contexto.setPontos(
-                        ValidadorPoker.calcularJogada(contexto)
-                    );
+                            ValidadorPoker.calcularJogada(contexto));
 
                     DeckCoringa.verificarCoringa(
-                        contexto,
-                        DeckCoringa.getMaoCoringa()
-                    );
+                            contexto,
+                            DeckCoringa.getMaoCoringa());
 
                     fichas = contexto.getFichas();
                     multiplicador = contexto.getMulti();
 
                     nomeMao = contexto.getPontos()
-                        .getNomeMaoJogada()
-                        .getNomeExibicao();
+                            .getNomeMaoJogada()
+                            .getNomeExibicao();
 
-                    long pontuacao = fichas * multiplicador;
+                    long pontuacaoMao = fichas * multiplicador;
+                    long pontuacaoAcumulada = GameState.getpontosAtuais() + pontuacaoMao;
 
-                    GameState.setpontosAtuais(pontuacao);
+                    GameState.setpontosAtuais(pontuacaoAcumulada);
                     GameState.setQtdMao(GameState.getQtdMao() - 1);
 
                     mesaAtual = new ArrayList<>(
-                        contexto.getCartasJogadas()
-                    );
+                            contexto.getCartasJogadas());
 
                     DeckCartaDao.updateCartasJogadas();
                     DeckCarta.getCartasDescartadas().clear();
 
                     DeckCarta.adicionarCartas(
-                        DeckCarta.getMaoJogador()
-                    );
+                            DeckCarta.getMaoJogador());
 
                     DeckCartaDao.updateMaoJogador();
 
                     DeckCoringaDAO.updateCoringa(
-                        GameState.getIdGameState(),
-                        DeckCoringa.getMaoCoringa()
-                    );
+                            GameState.getIdGameState(),
+                            DeckCoringa.getMaoCoringa());
 
                     Blind blind = blindAtual();
 
                     String status;
 
-                    if (pontuacao >= blind.getValorBlind()) {
+                    if (pontuacaoAcumulada >= blind.getValorBlind()) {
 
                         blindVencido = true;
 
                         GameState.setDinheiro(
-                            GameState.getDinheiro()
-                            + blind.getDinheiroAoGanhar()
-                        );
+                                GameState.getDinheiro()
+                                        + blind.getDinheiroAoGanhar());
 
-                        if (
-                            GameState.getAnteAtual() >= 8
-                            && GameState.getPosBlindAtual() >= 2
-                        ) {
+                        if (GameState.getAnteAtual() >= 8
+                                && GameState.getPosBlindAtual() >= 2) {
                             status = "jogo_concluido";
                         } else {
                             status = "vitoria";
@@ -270,12 +248,11 @@ public class Servidor {
 
                 } catch (Exception e) {
                     ctx.status(400).json(Map.of(
-                        "erro", e.getMessage()
-                    ));
+                            "erro", e.getMessage()));
                 }
             });
 
-            //descartar cartas
+            // descartar cartas
 
             config.routes.post("/api/partidas/{id}/descartar", ctx -> {
                 try {
@@ -283,15 +260,13 @@ public class Servidor {
 
                     if (blindVencido) {
                         ctx.status(400).json(Map.of(
-                            "erro", "Você já venceu este Blind."
-                        ));
+                                "erro", "Você já venceu este Blind."));
                         return;
                     }
 
                     if (GameState.getQtdMaoDescarte() <= 0) {
                         ctx.status(400).json(Map.of(
-                            "erro", "Você não tem mais descartes."
-                        ));
+                                "erro", "Você não tem mais descartes."));
                         return;
                     }
 
@@ -299,8 +274,7 @@ public class Servidor {
 
                     if (ids.isEmpty() || ids.size() > 5) {
                         ctx.status(400).json(Map.of(
-                            "erro", "Selecione entre 1 e 5 cartas."
-                        ));
+                                "erro", "Selecione entre 1 e 5 cartas."));
                         return;
                     }
 
@@ -312,14 +286,12 @@ public class Servidor {
                     DeckCarta.getCartasDescartadas().clear();
 
                     DeckCarta.adicionarCartas(
-                        DeckCarta.getMaoJogador()
-                    );
+                            DeckCarta.getMaoJogador());
 
                     DeckCartaDao.updateMaoJogador();
 
                     GameState.setQtdMaoDescarte(
-                        GameState.getQtdMaoDescarte() - 1
-                    );
+                            GameState.getQtdMaoDescarte() - 1);
 
                     GameStateDAO.update();
 
@@ -327,20 +299,17 @@ public class Servidor {
 
                 } catch (Exception e) {
                     ctx.status(400).json(Map.of(
-                        "erro", e.getMessage()
-                    ));
+                            "erro", e.getMessage()));
                 }
             });
 
-
-            // abrir loha
+            // abrir loja
 
             config.routes.get("/api/loja", ctx -> {
                 try {
                     if (!blindVencido) {
                         ctx.status(400).json(Map.of(
-                            "erro", "Você precisa vencer o Blind primeiro."
-                        ));
+                                "erro", "Você precisa vencer o Blind primeiro."));
                         return;
                     }
 
@@ -349,13 +318,11 @@ public class Servidor {
                     }
 
                     ctx.json(respostaLoja(
-                        "Loja aberta."
-                    ));
+                            "Loja aberta."));
 
                 } catch (Exception e) {
                     ctx.status(500).json(Map.of(
-                        "erro", e.getMessage()
-                    ));
+                            "erro", e.getMessage()));
                 }
             });
 
@@ -378,25 +345,19 @@ public class Servidor {
 
                     if (escolhido == null) {
                         ctx.status(400).json(Map.of(
-                            "erro", "Esse coringa não está mais disponível."
-                        ));
+                                "erro", "Esse coringa não está mais disponível."));
                         return;
                     }
 
-                    if (
-                        DeckCoringa.getMaoCoringa().size()
-                        >= GameState.getLimiteCoringas()
-                    ) {
+                    if (DeckCoringa.getMaoCoringa().size() >= GameState.getLimiteCoringas()) {
                         ctx.status(400).json(Map.of(
-                            "erro", "Você atingiu o limite de coringas."
-                        ));
+                                "erro", "Você atingiu o limite de coringas."));
                         return;
                     }
 
                     if (GameState.getDinheiro() < escolhido.getPreco()) {
                         ctx.status(400).json(Map.of(
-                            "erro", "Dinheiro insuficiente."
-                        ));
+                                "erro", "Dinheiro insuficiente."));
                         return;
                     }
 
@@ -405,34 +366,29 @@ public class Servidor {
                     DeckCoringa.getMaoCoringa().add(escolhido);
 
                     DeckCoringaDAO.inserirCoringa(
-                        GameState.getIdGameState(),
-                        List.of(escolhido)
-                    );
+                            GameState.getIdGameState(),
+                            List.of(escolhido));
 
                     ofertasLoja.remove(escolhido);
 
                     GameStateDAO.update();
 
                     ctx.json(respostaLoja(
-                        "Coringa comprado com sucesso!"
-                    ));
+                            "Coringa comprado com sucesso!"));
 
                 } catch (Exception e) {
                     ctx.status(400).json(Map.of(
-                        "erro", e.getMessage()
-                    ));
+                            "erro", e.getMessage()));
                 }
             });
 
-
-            // rolar loja
+            // Roletar loja
 
             config.routes.post("/api/loja/rolar", ctx -> {
                 try {
                     if (GameState.getDinheiro() < 5) {
                         ctx.status(400).json(Map.of(
-                            "erro", "Você precisa de $5 para rolar a loja."
-                        ));
+                                "erro", "Você precisa de $5 para rolar a loja."));
                         return;
                     }
 
@@ -443,94 +399,81 @@ public class Servidor {
                     GameStateDAO.update();
 
                     ctx.json(respostaLoja(
-                        "Loja atualizada!"
-                    ));
+                            "Loja atualizada!"));
 
                 } catch (Exception e) {
                     ctx.status(400).json(Map.of(
-                        "erro", e.getMessage()
-                    ));
+                            "erro", e.getMessage()));
                 }
             });
 
-            //proxima rodada
+            // Proxima rodada
             config.routes.post(
-                "/api/partidas/{id}/proxima-rodada",
-                ctx -> {
-                    try {
-                        validarPartida(ctx);
+                    "/api/partidas/{id}/proxima-rodada",
+                    ctx -> {
+                        try {
+                            validarPartida(ctx);
 
-                        if (!blindVencido) {
+                            if (!blindVencido) {
+                                ctx.status(400).json(Map.of(
+                                        "erro", "Você precisa vencer o Blind primeiro."));
+                                return;
+                            }
+
+                            if (GameState.getAnteAtual() >= 8
+                                    && GameState.getPosBlindAtual() >= 2) {
+                                ctx.json(Map.of(
+                                        "status", "jogo_concluido"));
+                                return;
+                            }
+
+                            GameState.resetarValores();
+                            DeckCarta.getCartasDescartadas().clear();
+
+                            mesaAtual.clear();
+                            ofertasLoja.clear();
+
+                            GameState.iniciarRodada();
+
+                            blindVencido = false;
+
+                            nomeMao = "Selecione cartas";
+                            fichas = 0;
+                            multiplicador = 0;
+
+                            GameStateDAO.update();
+
+                            ctx.json(respostaPartida("em_andamento"));
+
+                        } catch (Exception e) {
                             ctx.status(400).json(Map.of(
-                                "erro", "Você precisa vencer o Blind primeiro."
-                            ));
-                            return;
+                                    "erro", e.getMessage()));
                         }
-
-                        if (
-                            GameState.getAnteAtual() >= 8
-                            && GameState.getPosBlindAtual() >= 2
-                        ) {
-                            ctx.json(Map.of(
-                                "status", "jogo_concluido"
-                            ));
-                            return;
-                        }
-
-                        GameState.resetarValores();
-                        DeckCarta.getCartasDescartadas().clear();
-
-                        mesaAtual.clear();
-                        ofertasLoja.clear();
-
-                        GameState.iniciarRodada();
-
-                        blindVencido = false;
-
-                        nomeMao = "Selecione cartas";
-                        fichas = 0;
-                        multiplicador = 0;
-
-                        GameStateDAO.update();
-
-                        ctx.json(respostaPartida("em_andamento"));
-
-                    } catch (Exception e) {
-                        ctx.status(400).json(Map.of(
-                            "erro", e.getMessage()
-                        ));
-                    }
-                }
-            );
+                    });
 
         });
 
         app.start(7000);
     }
 
-    //auxiliares
+    // Auxiliares
 
     private static void validarPartida(
-        io.javalin.http.Context ctx
-    ) {
+            io.javalin.http.Context ctx) {
         int id = Integer.parseInt(ctx.pathParam("id"));
 
         if (id != GameState.getIdGameState()) {
             throw new IllegalArgumentException(
-                "Partida inválida."
-            );
+                    "Partida inválida.");
         }
     }
 
     private static Blind blindAtual() {
-        return Ante.getBlindsAtuais()[
-            GameState.getPosBlindAtual()
-        ];
+        return Ante.getBlindsAtuais()[GameState.getPosBlindAtual()];
     }
 
     private static List<Integer> pegarIdsCartas(
-        io.javalin.http.Context ctx
-    ) {
+            io.javalin.http.Context ctx) {
         Map<String, Object> dados = ctx.bodyAsClass(Map.class);
 
         List<?> recebidos = (List<?>) dados.get("cartasSelecionadas");
@@ -549,27 +492,37 @@ public class Servidor {
     }
 
     private static Integer[] converterIdsParaPosicoes(
-        List<Integer> ids
-    ) {
+            List<Integer> ids) {
         List<Integer> posicoes = new ArrayList<>();
         Set<Integer> idsUnicos = new HashSet<>();
+
+        System.out.println("IDs recebidos: " + ids);
+
+        System.out.print("IDs na mão: ");
+        for (Carta carta : DeckCarta.getMaoJogador()) {
+            System.out.print(carta.getIdCarta() + " ");
+        }
+
+        System.out.println();
+
+        System.out.println();
+        System.out.println("====================");
+
+        DeckCarta.printBaralhoJogo();
 
         for (Integer id : ids) {
 
             if (!idsUnicos.add(id)) {
                 throw new IllegalArgumentException(
-                    "Carta selecionada mais de uma vez."
-                );
+                        "Carta selecionada mais de uma vez.");
             }
 
             int posicao = -1;
 
             for (int i = 0; i < DeckCarta.getMaoJogador().size(); i++) {
-                if (
-                    DeckCarta.getMaoJogador()
+                if (DeckCarta.getMaoJogador()
                         .get(i)
-                        .getIdCarta() == id
-                ) {
+                        .getIdCarta() == id) {
                     posicao = i;
                     break;
                 }
@@ -577,8 +530,7 @@ public class Servidor {
 
             if (posicao == -1) {
                 throw new IllegalArgumentException(
-                    "Uma das cartas selecionadas não está na sua mão."
-                );
+                        "Uma das cartas selecionadas não está na sua mão.");
             }
 
             posicoes.add(posicao);
@@ -588,8 +540,7 @@ public class Servidor {
     }
 
     private static List<Map<String, Object>> serializarCartas(
-        List<Carta> cartas
-    ) {
+            List<Carta> cartas) {
         List<Map<String, Object>> resultado = new ArrayList<>();
 
         for (Carta carta : cartas) {
@@ -598,14 +549,12 @@ public class Servidor {
             item.put("id", carta.getIdCarta());
 
             item.put(
-                "numero",
-                carta.getOrdemDeValor().getNomeSimplificado()
-            );
+                    "numero",
+                    carta.getOrdemDeValor().getNomeSimplificado());
 
             item.put(
-                "naipe",
-                carta.getNaipe().getNomeExibicao().toLowerCase()
-            );
+                    "naipe",
+                    carta.getNaipe().getNomeExibicao().toLowerCase());
 
             resultado.add(item);
         }
@@ -614,8 +563,7 @@ public class Servidor {
     }
 
     private static List<Map<String, Object>> serializarCoringas(
-        List<Coringa> coringas
-    ) {
+            List<Coringa> coringas) {
         List<Map<String, Object>> resultado = new ArrayList<>();
 
         if (coringas == null) {
@@ -628,9 +576,8 @@ public class Servidor {
             item.put("id", coringa.getIdJoker());
             item.put("nome", coringa.getNome());
             item.put(
-                "raridade",
-                coringa.getRaridade().name()
-            );
+                    "raridade",
+                    coringa.getRaridade().name());
             item.put("preco", coringa.getPreco());
 
             resultado.add(item);
@@ -640,8 +587,7 @@ public class Servidor {
     }
 
     private static Map<String, Object> respostaPartida(
-        String status
-    ) {
+            String status) {
         Blind blind = blindAtual();
 
         Map<String, Object> dadosBlind = new HashMap<>();
@@ -666,12 +612,10 @@ public class Servidor {
         resposta.put("partidaId", GameState.getIdGameState());
         resposta.put("status", status);
         resposta.put("cartas", serializarCartas(
-            DeckCarta.getMaoJogador()
-        ));
+                DeckCarta.getMaoJogador()));
         resposta.put("mesa", serializarCartas(mesaAtual));
         resposta.put("coringas", serializarCoringas(
-            DeckCoringa.getMaoCoringa()
-        ));
+                DeckCoringa.getMaoCoringa()));
         resposta.put("blind", dadosBlind);
         resposta.put("mao", dadosMao);
 
@@ -700,23 +644,20 @@ public class Servidor {
             }
 
             ofertasLoja.add(
-                CoringaFactory.getCoringaPorId(id)
-            );
+                    CoringaFactory.getCoringaPorId(id));
         }
     }
 
     private static Map<String, Object> respostaLoja(
-        String mensagem
-    ) {
+            String mensagem) {
         Map<String, Object> resposta = new HashMap<>();
 
         resposta.put("mensagem", mensagem);
         resposta.put("dinheiro", GameState.getDinheiro());
         resposta.put("ofertas", serializarCoringas(ofertasLoja));
         resposta.put(
-            "coringasPossuidos",
-            serializarCoringas(DeckCoringa.getMaoCoringa())
-        );
+                "coringasPossuidos",
+                serializarCoringas(DeckCoringa.getMaoCoringa()));
 
         return resposta;
     }

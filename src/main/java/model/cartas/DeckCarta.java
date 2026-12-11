@@ -137,10 +137,15 @@ public class DeckCarta {
         return new Carta(null, null);
     }
 
-    private static void printBaralhoJogo() {
+    public static void printBaralhoJogo() {
         System.out.println("Baralho do jogo:");
         for (Naipe naipe : Naipe.values()) {
-            System.out.println(naipe + ": " + DeckCarta.getBaralho().get(naipe));
+            // System.out.println(naipe + ": " + DeckCarta.getBaralho().get(naipe));
+            for (Carta carta : baralhoJogo.get(naipe)) {
+                System.out.printf("NAIPE %s && VALOR %s \n", carta.getNaipe().getNomeExibicao(),
+                        carta.getOrdemDeValor().getNomeSimplificado());
+                System.out.println("ID CARTA " + carta.getIdCarta());
+            }
         }
     }
 
@@ -167,13 +172,38 @@ public class DeckCarta {
      * Constrói o HashMap inicial de 52 cartas estruturado por Naipes.
      * Se baseando no baralho que o jogador já possui
      */
+    // private static HashMap<Naipe, ArrayList<Carta>> criarBaralhoAntigo() {
+    // HashMap<Naipe, ArrayList<Carta>> baralhoAuxiliar = new HashMap<>();
+    // for (Naipe str : Naipe.values()) {
+    // ArrayList<Carta> listaCarta = new ArrayList<>();
+    // for (int i = 0; i < listaOrdemDeValor.size(); i++) {
+    // Carta original = baralho.get(str).get(i);
+    // Carta copia = new Carta(original.getOrdemDeValor(), str,
+    // original.getTipoDeCarta());
+
+    // copia.setIdCarta(original.getIdCarta());
+    // listaCarta.add(copia);
+    // // listaCarta.add(new Carta(baralho.get(str).get(i).getOrdemDeValor(), str,
+    // // baralho.get(str).get(i).getTipoDeCarta()));
+    // }
+    // baralhoAuxiliar.put(str, listaCarta);
+    // }
+
+    // return baralhoAuxiliar;
+    // }
+
     private static HashMap<Naipe, ArrayList<Carta>> criarBaralhoAntigo() {
         HashMap<Naipe, ArrayList<Carta>> baralhoAuxiliar = new HashMap<>();
         for (Naipe str : Naipe.values()) {
             ArrayList<Carta> listaCarta = new ArrayList<>();
             for (int i = 0; i < listaOrdemDeValor.size(); i++) {
-                listaCarta.add(new Carta(baralho.get(str).get(i).getOrdemDeValor(), str,
-                        baralho.get(str).get(i).getTipoDeCarta()));
+                Carta cartaOriginal = baralho.get(str).get(i);
+                Carta cartaCopia = new Carta(
+                        cartaOriginal.getOrdemDeValor(),
+                        str,
+                        cartaOriginal.getTipoDeCarta());
+                cartaCopia.setIdCarta(cartaOriginal.getIdCarta());
+                listaCarta.add(cartaCopia);
             }
             baralhoAuxiliar.put(str, listaCarta);
         }

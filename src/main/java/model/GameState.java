@@ -55,6 +55,7 @@ public class GameState {
         } else {
             DeckCarta.criarBaralhoJogo();
             DeckCartaDao.inserirBaralho();
+            // DeckCarta.criarBaralhoJogo();
             DeckCarta.adicionarCartas(DeckCarta.getMaoJogador());
             DeckCartaDao.updateMaoJogador();
             UsuarioDAO.updateStatusJogo(usuario, false);
@@ -72,7 +73,7 @@ public class GameState {
             anteAtual++;
             Ante.avancarAnte();
             posBlindAtual = 0;
-        }else if(posBlindAtual >= -1){
+        } else if (posBlindAtual >= -1) {
             posBlindAtual++;
         }
 
@@ -170,7 +171,7 @@ public class GameState {
         DeckCarta.getMaoJogador().clear();
     }
 
-    public static void gastarDinheiro(float valor){
+    public static void gastarDinheiro(float valor) {
         GameState.setDinheiro((int) (dinheiro - valor));
     }
 

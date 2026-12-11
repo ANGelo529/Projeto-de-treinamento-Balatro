@@ -12,6 +12,7 @@ import model.blinds.*;
 import model.cartas.*;
 import model.coringas.Coringa;
 import model.coringas.DeckCoringa;
+import model.enums.Naipe;
 import model.usuario.Usuario;
 
 /**
@@ -47,6 +48,19 @@ public class TesteSaida {
             System.out.println();
         }
     }
+
+    // public static void printBaralho() {
+    // for (Naipe str : DeckCarta.getBaralhoJogo().keySet()) {
+    // for (ArrayList<Carta> cartas : DeckCarta.getBaralhoJogo().get(str)) {
+    // for (Carta carta : cartas) {
+    // System.out.printf("ID CARTA NAIPE %s com VALOR %s: \n",
+    // carta.getNaipe().getNomeExibicao(),
+    // carta.getOrdemDeValor().getNomeSimplificado());
+    // System.out.println("ID DA CARTA:" + carta.getIdCarta());
+    // }
+    // }
+    // }
+    // }
 
     public static void printVerificarOrdenacao() {
     }
